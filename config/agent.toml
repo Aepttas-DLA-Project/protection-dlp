@@ -1,0 +1,24 @@
+[agent]
+enabled = true
+
+[file_monitor]
+enabled = true
+paths = [
+    "C:\\Users"
+]
+
+[usb_monitor]
+enabled = true
+
+[clipboard_monitor]
+enabled = true
+
+[logging]
+level = "info"
+
+[queue]
+spool_file = "events.jsonl"
+
+[backend]
+url = "http://127.0.0.1:8000"
+api_key = "aepttas-shield-secret-internship-key"

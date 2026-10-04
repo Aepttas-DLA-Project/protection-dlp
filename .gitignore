@@ -1,0 +1,70 @@
+# ===================================================
+# AepttasShield Enterprise DLP — .gitignore
+# Open-source release: source code only, no binaries
+# ===================================================
+
+# ===========================
+# EXCLUDE FRONTEND ENTIRELY
+# ===========================
+frontend/
+
+# ===========================
+# Rust / Agent — build output
+# (only agent.exe is kept in bin/ — see below)
+# ===========================
+agent/target/
+agent/logs/
+agent/events.jsonl
+agent/local_policies.db
+
+# ===========================
+# Pre-built Binary (keep this)
+# ===========================
+!bin/
+!bin/agent.exe
+**/*.pdb
+**/*.rlib
+**/*.rmeta
+
+# ===========================
+# Python / Backend
+# ===========================
+backend/.venv/
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+backend/.env
+backend/dlp_events.jsonl
+backend/sample_screenshot.jpg
+*.egg-info/
+dist/
+build/
+
+# ===========================
+# Secrets & Local Data
+# ===========================
+*.jsonl
+*.log
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.cert
+
+# ===========================
+# OS / Editor artifacts
+# ===========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+desktop.ini
