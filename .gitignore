@@ -6,7 +6,7 @@
 # ===========================
 # EXCLUDE FRONTEND ENTIRELY
 # ===========================
-frontend/
+frontend/node_modules/`nfrontend/dist/
 
 # ===========================
 # Rust / Agent — build output
