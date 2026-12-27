@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from app.api.events import EVENT_STORE, verify_api_key
 from app.models.event import EndpointEvent, EventType, Severity, DataClass
 from app.engines.detector import engine
+from app.db.persistence import safe_save_endpoint_event, safe_save_discovery_scan
 
 router = APIRouter(prefix="/discovery", tags=["Data Discovery & OCR"])
 
@@ -68,6 +69,16 @@ async def evaluate_file(request: DiscoveryScanRequest, api_key: str = Security(v
             }
         )
         EVENT_STORE.appendleft(event)
+        ep_id = safe_save_endpoint_event(event)
+        safe_save_discovery_scan(
+            host_id=request.host_id,
+            scan_target=request.scan_target,
+            file_path=request.file_path,
+            is_sensitive=True,
+            classification_tags=list(tags),
+            findings=findings,
+            endpoint_event_id=ep_id,
+        )
         
         print(f"[\033[93mDiscovery\033[0m] \033[91mCLASSIFIED\033[0m Sensitive data found at rest in {request.file_path}. Tags: {list(tags)}")
         
@@ -85,6 +96,17 @@ async def evaluate_file(request: DiscoveryScanRequest, api_key: str = Security(v
 async def ingest_discovery_events(events: List[EndpointEvent], api_key: str = Security(verify_api_key)):
     for event in events:
         EVENT_STORE.appendleft(event)
+        ep_id = safe_save_endpoint_event(event)
+        meta = event.metadata or {}
+        safe_save_discovery_scan(
+            host_id=event.hostname,
+            scan_target=meta.get("scan_target"),
+            file_path=event.file_path or event.source_path or "unknown",
+            is_sensitive=True,
+            classification_tags=meta.get("classification_tags") or [],
+            findings=meta.get("findings") or [],
+            endpoint_event_id=ep_id,
+        )
         print(f"[\033[93mDiscovery/OCR\033[0m] [{event.severity.value}] {event.event_type.value} - Path: {event.source_path or 'N/A'}")
     return {"status": "success", "processed": len(events), "module": "Discovery"}
 

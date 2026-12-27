@@ -1,20 +1,25 @@
 from typing import List
 import collections
+import hmac
+import os
 from fastapi import APIRouter, Header, HTTPException, Security
 from fastapi.security import APIKeyHeader
 from app.models.event import EndpointEvent, Severity
+from app.services.intelligence_bridge import forward_events
+from app.db.persistence import safe_save_endpoint_event
 
 router = APIRouter()
 
 # In-memory store for demo purposes (max 1000 events)
 EVENT_STORE = collections.deque(maxlen=1000)
 
-# In production, this would be loaded from an environment variable or secrets manager
-API_KEY = "aepttas-shield-secret-internship-key"
+# Loaded from API_KEY env var when set; fallback retained for local demo compatibility.
+DEFAULT_API_KEY = "aepttas-shield-secret-internship-key"
 api_key_header = APIKeyHeader(name="X-API-Key", auto_error=True)
 
 def verify_api_key(api_key: str = Security(api_key_header)):
-    if api_key != API_KEY:
+    expected = os.getenv("API_KEY", "").strip() or DEFAULT_API_KEY
+    if not hmac.compare_digest(api_key, expected):
         raise HTTPException(status_code=401, detail="Invalid API Key")
     return api_key
 
@@ -35,16 +40,22 @@ async def ingest_events(events: List[EndpointEvent], api_key: str = Security(ver
     for event in events:
         EVENT_STORE.appendleft(event)  # Store latest first
         
-        # Real Persistence for SIEM
+        # Real Persistence for SIEM + Neon Postgres
         logger.info(event.json())
+        safe_save_endpoint_event(event)
         
         process = event.process_name or "UnknownProcess"
         print(f"[{event.severity.value}] {event.event_type.value} - {event.file_name or event.drive_letter or 'N/A'} (by {process})")
         
         if event.severity in [Severity.HIGH, Severity.CRITICAL]:
             print(f"\033[91m  !!! ALERT !!! Exfiltration detected: {event.source_path}\033[0m")
-            
-    return {"status": "success", "processed": len(events)}
+
+    bridge_result = await forward_events(events)
+    return {
+        "status": "success",
+        "processed": len(events),
+        "intelligence_forward": bridge_result,
+    }
 
 @router.get("/events", response_model=List[EndpointEvent])
 async def get_events(api_key: str = Security(verify_api_key)):

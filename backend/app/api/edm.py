@@ -1,6 +1,7 @@
 from fastapi import APIRouter, File, UploadFile, Security, HTTPException
 from app.api.events import verify_api_key
 from app.engines.edm import edm_engine
+from app.db.persistence import safe_save_edm_dataset
 
 router = APIRouter(prefix="/edm", tags=["Exact Data Match (EDM)"])
 
@@ -18,6 +19,13 @@ async def upload_edm_csv(file: UploadFile = File(...), api_key: str = Security(v
         csv_string = content.decode('utf-8')
         
         cells_indexed = edm_engine.load_csv(csv_string)
+        safe_save_edm_dataset(
+            dataset_name=file.filename.rsplit(".", 1)[0],
+            file_name=file.filename,
+            indexed_columns=edm_engine.indexed_columns,
+            row_count=edm_engine.row_count,
+            hashes=[(h, None) for h in edm_engine.exact_hashes],
+        )
         
         return {
             "status": "success",

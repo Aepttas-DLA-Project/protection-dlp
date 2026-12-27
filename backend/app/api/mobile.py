@@ -8,6 +8,7 @@ from app.api.events import EVENT_STORE, verify_api_key
 from app.models.event import EndpointEvent, EventType, Severity
 from app.engines.detector import engine
 from app.config import config
+from app.db.persistence import safe_save_endpoint_event, safe_save_mobile_eval
 
 router = APIRouter(prefix="/mobile", tags=["Mobile / Android DLP"])
 
@@ -77,6 +78,18 @@ async def evaluate_event(request: MobileEventRequest, api_key: str = Security(ve
                 }
             )
             EVENT_STORE.appendleft(event)
+            ep_id = safe_save_endpoint_event(event)
+            safe_save_mobile_eval(
+                device_id=request.device_id,
+                event_category=request.event_type,
+                app_source=request.app_source,
+                app_destination=request.app_destination,
+                action="BLOCK",
+                reason=f"Sensitive data detected in Android {request.event_type.lower()}.",
+                severity=event.severity.value,
+                findings=findings,
+                endpoint_event_id=ep_id,
+            )
             
             action_desc = "clipboard transfer" if request.event_type == "CLIPBOARD" else "screenshot"
             print(f"[\033[92mMobile\033[0m] \033[91mBLOCKED\033[0m sensitive {action_desc} in {request.app_source}. Findings: {findings}")

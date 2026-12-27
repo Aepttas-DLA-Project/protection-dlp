@@ -9,6 +9,7 @@ from app.api.events import EVENT_STORE, verify_api_key
 from app.models.event import EndpointEvent, EventType, Severity, DataClass
 from app.engines.detector import engine
 from app.config import config
+from app.db.persistence import safe_save_endpoint_event, safe_save_cloud_eval
 
 router = APIRouter(prefix="/cloud", tags=["Cloud / CASB"])
 
@@ -70,7 +71,22 @@ async def evaluate_upload(request: CloudUploadRequest, api_key: str = Security(v
             metadata={"destination": request.destination_url}
         )
         EVENT_STORE.appendleft(event)
-        
+        ep_id = safe_save_endpoint_event(event)
+        safe_save_cloud_eval(
+            source_type="UPLOAD",
+            user_identifier=request.user_id,
+            provider=None,
+            destination_url=request.destination_url,
+            file_id=None,
+            file_name=request.file_name,
+            visibility=None,
+            action="BLOCK",
+            reason=event.user_message,
+            rule_id=event.rule_id,
+            data_class=event.data_class.value if event.data_class else None,
+            findings=findings,
+            endpoint_event_id=ep_id,
+        )
         print(f"[\033[96mCloud/CASB\033[0m] \033[91mBLOCKED\033[0m sensitive upload to untrusted domain {request.destination_url}. Findings: {findings}")
         
         return CloudUploadResponse(

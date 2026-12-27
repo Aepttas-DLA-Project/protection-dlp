@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from app.api.events import EVENT_STORE, verify_api_key
 from app.models.event import EndpointEvent, EventType, Severity, DataClass
 from app.engines.detector import engine
+from app.db.persistence import safe_save_endpoint_event, safe_save_genai_eval
 
 router = APIRouter(prefix="/genai", tags=["GenAI / LLM Guard"])
 
@@ -67,6 +68,21 @@ async def evaluate_prompt(request: PromptRequest, api_key: str = Security(verify
             metadata={"full_prompt_length": len(request.prompt_text)}
         )
         EVENT_STORE.appendleft(event)
+        ep_id = safe_save_endpoint_event(event)
+        safe_save_genai_eval(
+            user_identifier=request.user_id,
+            application=request.application,
+            destination_ai=request.destination_ai,
+            action="REDACT",
+            reason=event.user_message,
+            rule_id=event.rule_id,
+            data_class=event.data_class.value if event.data_class else None,
+            prompt_length=len(request.prompt_text),
+            prompt_preview=request.prompt_text[:100],
+            scrubbed_preview=scrubbed_text[:100],
+            findings=findings,
+            endpoint_event_id=ep_id,
+        )
         
         print(f"[\033[96mGenAI\033[0m] \033[93mREDACTED\033[0m sensitive prompt to {request.destination_ai}. Findings: {findings}")
         
@@ -78,6 +94,19 @@ async def evaluate_prompt(request: PromptRequest, api_key: str = Security(verify
         )
     
     # 3. Clean -> ALLOW
+    safe_save_genai_eval(
+        user_identifier=request.user_id,
+        application=request.application,
+        destination_ai=request.destination_ai,
+        action="ALLOW",
+        reason=None,
+        rule_id=None,
+        data_class="PUBLIC",
+        prompt_length=len(request.prompt_text),
+        prompt_preview=request.prompt_text[:100],
+        scrubbed_preview=request.prompt_text[:100],
+        findings=[],
+    )
     print(f"[\033[95mGenAI Guard\033[0m] \033[92mALLOWED\033[0m prompt to {request.destination_ai} from {request.user_id}.")
     return PromptResponse(action="ALLOW", scrubbed_prompt=request.prompt_text)
 
@@ -89,7 +118,23 @@ async def ingest_genai_events(events: List[EndpointEvent], api_key: str = Securi
     """
     for event in events:
         EVENT_STORE.appendleft(event)
-        print(f"[\033[95mGenAI\033[0m] [{event.severity.value}] {event.event_type.value} - Prompt/File: {event.metadata.get('prompt_preview', 'N/A') if event.metadata else 'N/A'}")
+        ep_id = safe_save_endpoint_event(event)
+        meta = event.metadata or {}
+        safe_save_genai_eval(
+            user_identifier=event.hostname,
+            application=event.process_name,
+            destination_ai=event.destination or "unknown",
+            action=event.action.value if event.action else "BLOCK",
+            reason=event.user_message,
+            rule_id=event.rule_id,
+            data_class=event.data_class.value if event.data_class else None,
+            prompt_length=int(meta.get("full_prompt_length") or 0),
+            prompt_preview=meta.get("prompt_preview"),
+            scrubbed_preview=meta.get("scrubbed_preview"),
+            findings=meta.get("findings") or [],
+            endpoint_event_id=ep_id,
+        )
+        print(f"[\033[95mGenAI\033[0m] [{event.severity.value}] {event.event_type.value} - Prompt/File: {meta.get('prompt_preview', 'N/A')}")
             
     return {"status": "success", "processed": len(events), "module": "GenAI"}
 

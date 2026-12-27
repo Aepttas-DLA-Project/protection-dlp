@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from app.api.events import EVENT_STORE, verify_api_key
 from app.models.event import EndpointEvent, EventType, Severity, DataClass
 from app.engines.detector import engine, GEMINI_AVAILABLE
+from app.db.persistence import safe_save_endpoint_event, safe_save_ocr_scan
 
 router = APIRouter(prefix="/ocr", tags=["OCR Processing"])
 
@@ -85,6 +86,17 @@ async def process_image(request: OcrProcessRequest, api_key: str = Security(veri
             }
         )
         EVENT_STORE.appendleft(event)
+        ep_id = safe_save_endpoint_event(event)
+        safe_save_ocr_scan(
+            user_identifier=request.user_id,
+            image_name=request.image_name,
+            action="BLOCK",
+            reason="Sensitive data detected in image OCR scan.",
+            detector=event.detector or "GEMINI_VISION",
+            extracted_preview=extracted_text[:100],
+            findings=findings,
+            endpoint_event_id=ep_id,
+        )
         
         print(f"[\033[93mOCR Engine\033[0m] \033[91mBLOCKED\033[0m sensitive text found in {request.image_name}. Findings: {findings}")
         
