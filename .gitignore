@@ -3,10 +3,7 @@
 # Open-source release: source code only, no binaries
 # ===================================================
 
-# ===========================
-# EXCLUDE FRONTEND ENTIRELY
-# ===========================
-frontend/
+# Frontend is tracked (node_modules/ and dist/ are ignored in frontend/.gitignore)
 
 # ===========================
 # Rust / Agent — build output
