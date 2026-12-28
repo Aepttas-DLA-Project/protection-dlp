@@ -1,0 +1,259 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system — AepttasShield clean enterprise theme.
+ * Default: crisp light enterprise (#f8fafc / #ffffff) + refined purple (#7c3aed).
+ * Dark edition and style variants (enterprise-ms, subtle-glass) sit below.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ */
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-header: var(--header);
+  --color-field: var(--field);
+  --color-nav-label: var(--nav-label);
+  --color-primary-hover: var(--primary-hover);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-overlay: var(--overlay);
+  --shadow-panel: var(--shadow-elev);
+  --shadow-modal: var(--shadow-float);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Surfaces */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5f3ff;
+  --sidebar-accent-foreground: #6d28d9;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #7c3aed;
+  --header: rgba(255, 255, 255, 0.88);
+  --field: #ffffff;
+  /* Brand */
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #334155;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f5f3ff;
+  --accent-foreground: #0f172a;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #7c3aed;
+  --nav-label: #94a3b8;
+  /* Status */
+  --success: #10b981;
+  --success-soft: #ecfdf5;
+  --warning: #f59e0b;
+  --warning-soft: #fffbeb;
+  --danger: #ef4444;
+  --danger-soft: #fef2f2;
+  --info: #3b82f6;
+  --info-soft: #eff6ff;
+  --overlay: rgba(15, 23, 42, 0.45);
+  /* Charts */
+  --chart-1: #8b5cf6;
+  --chart-2: #f59e0b;
+  --chart-3: #0284c7;
+  --chart-4: #e11d48;
+  --chart-5: #10b981;
+  /* Elevation */
+  --shadow-elev: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 16px rgba(15, 23, 42, 0.03);
+  --shadow-float: 0 24px 64px rgba(15, 23, 42, 0.16);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #070b19;
+  --foreground: #f8fafc;
+  --card: #0e1529;
+  --card-foreground: #f8fafc;
+  --popover: #111a33;
+  --popover-foreground: #f8fafc;
+  --sidebar: #090f23;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(147, 51, 234, 0.15);
+  --sidebar-accent-foreground: #d8b4fe;
+  --sidebar-border: #1b2644;
+  --sidebar-ring: #9333ea;
+  --header: rgba(9, 15, 35, 0.88);
+  --field: #0e1529;
+  --primary: #9333ea;
+  --primary-hover: #a855f7;
+  --primary-foreground: #ffffff;
+  --secondary: #141e38;
+  --secondary-foreground: #cbd5e1;
+  --muted: #141e38;
+  --muted-foreground: #7e8fa8;
+  --accent: rgba(147, 51, 234, 0.15);
+  --accent-foreground: #f8fafc;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #1b2644;
+  --input: #1b2644;
+  --ring: #9333ea;
+  --nav-label: #4c5d77;
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.14);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.14);
+  --info: #3b82f6;
+  --info-soft: rgba(59, 130, 246, 0.14);
+  --overlay: rgba(3, 6, 18, 0.66);
+  --chart-1: #a78bfa;
+  --chart-2: #f59e0b;
+  --chart-3: #38bdf8;
+  --chart-4: #fb7185;
+  --chart-5: #34d399;
+  --shadow-elev: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-float: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+/* Style variant: Enterprise Slate (Microsoft-blue accent, sharper corners) */
+[data-style="enterprise-ms"] {
+  --primary: #0078d4;
+  --primary-hover: #106ebe;
+  --ring: #0078d4;
+  --accent: #f0f7ff;
+  --sidebar-accent: #f0f7ff;
+  --sidebar-accent-foreground: #106ebe;
+  --radius: 0.5rem;
+}
+.dark[data-style="enterprise-ms"] {
+  --primary: #2886de;
+  --primary-hover: #4f9ee8;
+  --ring: #2886de;
+  --accent: rgba(0, 120, 212, 0.16);
+  --sidebar-accent: rgba(0, 120, 212, 0.16);
+  --sidebar-accent-foreground: #7cc0f0;
+}
+
+/* Style variant: Subtle Glassmorphism (translucent frosted surfaces) */
+[data-style="subtle-glass"] .bg-card,
+[data-style="subtle-glass"] .bg-sidebar,
+[data-style="subtle-glass"] .bg-header,
+[data-style="subtle-glass"] .bg-popover {
+  background-color: rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.06);
+}
+.dark[data-style="subtle-glass"] .bg-card,
+.dark[data-style="subtle-glass"] .bg-sidebar,
+.dark[data-style="subtle-glass"] .bg-header,
+.dark[data-style="subtle-glass"] .bg-popover {
+  background-color: rgba(14, 21, 41, 0.68) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+    min-width: 320px;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select, textarea { font: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  ::selection { background: color-mix(in oklab, var(--primary) 30%, transparent); }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--muted-foreground) 40%, transparent); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: color-mix(in oklab, var(--muted-foreground) 65%, transparent); }
+}
+
+.navigation-scroll {
+  scrollbar-color: color-mix(in oklab, var(--muted-foreground) 42%, transparent) transparent;
+  scrollbar-width: thin;
+}
+
+.navigation-scroll::-webkit-scrollbar { width: 5px; }
+.navigation-scroll::-webkit-scrollbar-track { background: transparent; }
+.navigation-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--muted-foreground) 42%, transparent);
+  border-radius: 999px;
+}
+.navigation-scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--muted-foreground) 65%, transparent);
+}
