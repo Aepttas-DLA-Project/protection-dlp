@@ -8,17 +8,30 @@
             "SAMA"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PCI-001"
+        "rule_id": "PCI-001",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "validator": "luhn"
     },
     {
         "name": "PCI_CVV",
-        "regex": "\\b\\d{3,4}\\b",
+        "regex": "\\b(?:cvv|cvc|cid|cvv2|cvc2|security\\s*code)\\s*[:=#]?\\s*\\d{3,4}\\b",
         "frameworks": [
             "PCI-DSS",
             "SAMA"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "PCI-002"
+        "rule_id": "PCI-002",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "cvv",
+            "cvc",
+            "cid",
+            "cvv2",
+            "cvc2",
+            "security code"
+        ]
     },
     {
         "name": "FIN_ABA_ROUTING",
@@ -28,27 +41,41 @@
             "GLBA"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "FIN-003"
+        "rule_id": "FIN-003",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_SWIFT_BIC",
-        "regex": "\\b[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?\\b",
+        "regex": "\\b(?:swift|bic)(?:\\s*code)?\\s*[:=#]?\\s*[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}(?:[A-Z0-9]{3})?\\b",
         "frameworks": [
             "SOX",
             "AML"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-004"
+        "rule_id": "FIN-004",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "swift",
+            "bic"
+        ]
     },
     {
         "name": "FIN_UK_SORT_CODE",
-        "regex": "\\b\\d{2}[- ]?\\d{2}[- ]?\\d{2}\\b",
+        "regex": "\\b(?:sort\\s*code)\\s*[:=#]?\\s*\\d{2}[- ]\\d{2}[- ]\\d{2}\\b",
         "frameworks": [
             "SOX",
             "GDPR"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-005"
+        "rule_id": "FIN-005",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "sort code",
+            "sort"
+        ]
     },
     {
         "name": "FIN_CRYPTO_BTC",
@@ -57,7 +84,9 @@
             "AML"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-006"
+        "rule_id": "FIN-006",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_CRYPTO_ETH",
@@ -66,7 +95,9 @@
             "AML"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-007"
+        "rule_id": "FIN-007",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_CARD_TRACK_DATA",
@@ -75,7 +106,9 @@
             "PCI-DSS"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "PCI-008"
+        "rule_id": "PCI-008",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_AL",
@@ -85,7 +118,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-009"
+        "rule_id": "FIN-009",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_AD",
@@ -95,7 +130,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-010"
+        "rule_id": "FIN-010",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_AT",
@@ -105,7 +142,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-011"
+        "rule_id": "FIN-011",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_AZ",
@@ -115,7 +154,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-012"
+        "rule_id": "FIN-012",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_BH",
@@ -125,7 +166,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-013"
+        "rule_id": "FIN-013",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_BY",
@@ -135,7 +178,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-014"
+        "rule_id": "FIN-014",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_BE",
@@ -145,7 +190,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-015"
+        "rule_id": "FIN-015",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_BA",
@@ -155,7 +202,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-016"
+        "rule_id": "FIN-016",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_BR",
@@ -165,7 +214,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-017"
+        "rule_id": "FIN-017",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_BG",
@@ -175,7 +226,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-018"
+        "rule_id": "FIN-018",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_CR",
@@ -185,7 +238,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-019"
+        "rule_id": "FIN-019",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_HR",
@@ -195,7 +250,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-020"
+        "rule_id": "FIN-020",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_CY",
@@ -205,7 +262,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-021"
+        "rule_id": "FIN-021",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_CZ",
@@ -215,7 +274,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-022"
+        "rule_id": "FIN-022",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_DK",
@@ -225,7 +286,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-023"
+        "rule_id": "FIN-023",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_DO",
@@ -235,7 +298,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-024"
+        "rule_id": "FIN-024",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_SV",
@@ -245,7 +310,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-025"
+        "rule_id": "FIN-025",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_EE",
@@ -255,7 +322,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-026"
+        "rule_id": "FIN-026",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_FO",
@@ -265,7 +334,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-027"
+        "rule_id": "FIN-027",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_FI",
@@ -275,7 +346,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-028"
+        "rule_id": "FIN-028",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_FR",
@@ -285,7 +358,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-029"
+        "rule_id": "FIN-029",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_GE",
@@ -295,7 +370,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-030"
+        "rule_id": "FIN-030",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_DE",
@@ -305,7 +382,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-031"
+        "rule_id": "FIN-031",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_GI",
@@ -315,7 +394,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-032"
+        "rule_id": "FIN-032",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_GR",
@@ -325,7 +406,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-033"
+        "rule_id": "FIN-033",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_GL",
@@ -335,7 +418,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-034"
+        "rule_id": "FIN-034",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_GT",
@@ -345,7 +430,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-035"
+        "rule_id": "FIN-035",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_HU",
@@ -355,7 +442,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-036"
+        "rule_id": "FIN-036",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_IS",
@@ -365,7 +454,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-037"
+        "rule_id": "FIN-037",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_IQ",
@@ -375,7 +466,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-038"
+        "rule_id": "FIN-038",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_IE",
@@ -385,7 +478,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-039"
+        "rule_id": "FIN-039",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_IL",
@@ -395,7 +490,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-040"
+        "rule_id": "FIN-040",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_IT",
@@ -405,7 +502,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-041"
+        "rule_id": "FIN-041",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_KZ",
@@ -415,7 +514,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-042"
+        "rule_id": "FIN-042",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_XK",
@@ -425,7 +526,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-043"
+        "rule_id": "FIN-043",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_KW",
@@ -435,7 +538,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-044"
+        "rule_id": "FIN-044",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_LV",
@@ -445,7 +550,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-045"
+        "rule_id": "FIN-045",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_LB",
@@ -455,7 +562,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-046"
+        "rule_id": "FIN-046",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_LI",
@@ -465,7 +574,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-047"
+        "rule_id": "FIN-047",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_LT",
@@ -475,7 +586,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-048"
+        "rule_id": "FIN-048",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_LU",
@@ -485,7 +598,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-049"
+        "rule_id": "FIN-049",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_MK",
@@ -495,7 +610,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-050"
+        "rule_id": "FIN-050",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_MT",
@@ -505,7 +622,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-051"
+        "rule_id": "FIN-051",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_MR",
@@ -515,7 +634,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-052"
+        "rule_id": "FIN-052",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_MU",
@@ -525,7 +646,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-053"
+        "rule_id": "FIN-053",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_MD",
@@ -535,7 +658,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-054"
+        "rule_id": "FIN-054",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_MC",
@@ -545,7 +670,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-055"
+        "rule_id": "FIN-055",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_ME",
@@ -555,7 +682,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-056"
+        "rule_id": "FIN-056",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_NL",
@@ -565,7 +694,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-057"
+        "rule_id": "FIN-057",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_NO",
@@ -575,7 +706,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-058"
+        "rule_id": "FIN-058",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_PK",
@@ -585,7 +718,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-059"
+        "rule_id": "FIN-059",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_PS",
@@ -595,7 +730,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-060"
+        "rule_id": "FIN-060",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_PL",
@@ -605,7 +742,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-061"
+        "rule_id": "FIN-061",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_PT",
@@ -615,7 +754,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-062"
+        "rule_id": "FIN-062",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_QA",
@@ -625,7 +766,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-063"
+        "rule_id": "FIN-063",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_RO",
@@ -635,7 +778,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-064"
+        "rule_id": "FIN-064",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_SM",
@@ -645,7 +790,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-065"
+        "rule_id": "FIN-065",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_ST",
@@ -655,7 +802,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-066"
+        "rule_id": "FIN-066",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_SA",
@@ -667,7 +816,9 @@
             "PDPL"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-067"
+        "rule_id": "FIN-067",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_RS",
@@ -677,7 +828,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-068"
+        "rule_id": "FIN-068",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_SC",
@@ -687,7 +840,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-069"
+        "rule_id": "FIN-069",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_SK",
@@ -697,7 +852,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-070"
+        "rule_id": "FIN-070",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_SI",
@@ -707,7 +864,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-071"
+        "rule_id": "FIN-071",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_ES",
@@ -717,7 +876,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-072"
+        "rule_id": "FIN-072",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_SE",
@@ -727,7 +888,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-073"
+        "rule_id": "FIN-073",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_CH",
@@ -737,7 +900,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-074"
+        "rule_id": "FIN-074",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_TL",
@@ -747,7 +912,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-075"
+        "rule_id": "FIN-075",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_TN",
@@ -757,7 +924,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-076"
+        "rule_id": "FIN-076",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_TR",
@@ -767,7 +936,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-077"
+        "rule_id": "FIN-077",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_AE",
@@ -777,7 +948,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-078"
+        "rule_id": "FIN-078",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_GB",
@@ -787,7 +960,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-079"
+        "rule_id": "FIN-079",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_VA",
@@ -797,7 +972,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-080"
+        "rule_id": "FIN-080",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "FIN_IBAN_VG",
@@ -807,7 +984,9 @@
             "SOX"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "FIN-081"
+        "rule_id": "FIN-081",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PHI_MEDICARE",
@@ -817,7 +996,9 @@
             "HITECH"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PHI-082"
+        "rule_id": "PHI-082",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PHI_ICD10",
@@ -826,16 +1007,24 @@
             "HIPAA"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PHI-083"
+        "rule_id": "PHI-083",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PHI_US_NPI",
-        "regex": "\\b\\d{10}\\b",
+        "regex": "\\b(?:npi|national\\s*provider(?:\\s*identifier)?)\\s*[:=#]?\\s*\\d{10}\\b",
         "frameworks": [
             "HIPAA"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PHI-084"
+        "rule_id": "PHI-084",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "npi",
+            "national provider"
+        ]
     },
     {
         "name": "PHI_US_DEA",
@@ -844,17 +1033,24 @@
             "HIPAA"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PHI-085"
+        "rule_id": "PHI-085",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PHI_UK_NHS",
-        "regex": "\\b\\d{3}[ -]?\\d{3}[ -]?\\d{4}\\b",
+        "regex": "\\b(?:nhs(?:\\s*(?:no|num|number|#))?)\\s*[:=#]?\\s*\\d{3}[ -]?\\d{3}[ -]?\\d{4}\\b",
         "frameworks": [
             "HIPAA",
             "GDPR"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PHI-086"
+        "rule_id": "PHI-086",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "nhs"
+        ]
     },
     {
         "name": "PHI_BLOOD_TYPE",
@@ -863,7 +1059,9 @@
             "HIPAA"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PHI-087"
+        "rule_id": "PHI-087",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PHI_TERM_CANCER",
@@ -872,7 +1070,9 @@
             "HIPAA"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PHI-088"
+        "rule_id": "PHI-088",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PHI_TERM_DIABETES",
@@ -881,7 +1081,9 @@
             "HIPAA"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PHI-089"
+        "rule_id": "PHI-089",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PHI_TERM_HIV",
@@ -890,7 +1092,9 @@
             "HIPAA"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PHI-090"
+        "rule_id": "PHI-090",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PHI_TERM_HIV+",
@@ -899,7 +1103,9 @@
             "HIPAA"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PHI-091"
+        "rule_id": "PHI-091",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PHI_TERM_AIDS",
@@ -908,7 +1114,9 @@
             "HIPAA"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PHI-092"
+        "rule_id": "PHI-092",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PHI_TERM_PREGNANCY",
@@ -917,7 +1125,9 @@
             "HIPAA"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PHI-093"
+        "rule_id": "PHI-093",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PHI_TERM_ABORTION",
@@ -926,7 +1136,9 @@
             "HIPAA"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PHI-094"
+        "rule_id": "PHI-094",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PHI_TERM_SYPHILIS",
@@ -935,7 +1147,9 @@
             "HIPAA"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PHI-095"
+        "rule_id": "PHI-095",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PHI_TERM_CHEMOTHERAPY",
@@ -944,7 +1158,9 @@
             "HIPAA"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PHI-096"
+        "rule_id": "PHI-096",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PHI_TERM_PSYCHIATRIC",
@@ -953,7 +1169,9 @@
             "HIPAA"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PHI-097"
+        "rule_id": "PHI-097",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PII_EMAIL",
@@ -965,11 +1183,13 @@
             "PDPL"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PII-098"
+        "rule_id": "PII-098",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PII_PHONE_NUMBER",
-        "regex": "\\b(?:\\+?(\\d{1,3}))?[-. (]*(\\d{3})[-. )]*(\\d{3})[-. ]*(\\d{4})(?: *x(\\d+))?\\b",
+        "regex": "\\b(?:\\+\\d{1,3}[-. ]?)?(?:\\(\\d{3}\\)[-. ]?|\\d{3}[-. ])\\d{3}[-. ]\\d{4}(?: *x\\d+)?\\b",
         "frameworks": [
             "DPDP",
             "GDPR",
@@ -977,16 +1197,25 @@
             "PDPL"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PII-099"
+        "rule_id": "PII-099",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PII_SA_NID",
-        "regex": "\\b[12]\\d{9}\\b",
+        "regex": "\\b(?:nid|national\\s*id|saudi\\s*id)\\s*[:=#]?\\s*[12]\\d{9}\\b",
         "frameworks": [
             "PDPL"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PII-100"
+        "rule_id": "PII-100",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "nid",
+            "national id",
+            "saudi id"
+        ]
     },
     {
         "name": "PII_SA_MOBILE",
@@ -995,17 +1224,25 @@
             "PDPL"
         ],
         "data_class": "CONFIDENTIAL",
-        "rule_id": "PII-101"
+        "rule_id": "PII-101",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PII_SA_CRN",
-        "regex": "\\b[12457]\\d{9}\\b",
+        "regex": "\\b(?:crn|commercial\\s*reg(?:istration)?)\\s*[:=#]?\\s*[12457]\\d{9}\\b",
         "frameworks": [
             "PDPL",
             "SAMA"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PII-102"
+        "rule_id": "PII-102",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "crn",
+            "commercial reg"
+        ]
     },
     {
         "name": "PII_US_SSN",
@@ -1016,7 +1253,9 @@
             "HIPAA"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PII-103"
+        "rule_id": "PII-103",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PII_UK_NINO",
@@ -1025,7 +1264,9 @@
             "GDPR"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PII-104"
+        "rule_id": "PII-104",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PII_IN_AADHAAR",
@@ -1034,7 +1275,9 @@
             "DPDP"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PII-105"
+        "rule_id": "PII-105",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PII_IN_PAN",
@@ -1043,16 +1286,24 @@
             "DPDP"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PII-106"
+        "rule_id": "PII-106",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PII_AU_TFN",
-        "regex": "\\b\\d{8,9}\\b",
+        "regex": "\\b(?:tfn|tax\\s*file(?:\\s*number)?)\\s*[:=#]?\\s*\\d{3}[- ]?\\d{3}[- ]?\\d{2,3}\\b",
         "frameworks": [
             "GDPR"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PII-107"
+        "rule_id": "PII-107",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "tfn",
+            "tax file"
+        ]
     },
     {
         "name": "PII_FR_NIR",
@@ -1061,7 +1312,9 @@
             "GDPR"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PII-108"
+        "rule_id": "PII-108",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PII_IT_CODICE_FISCALE",
@@ -1070,7 +1323,9 @@
             "GDPR"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PII-109"
+        "rule_id": "PII-109",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PII_CA_SIN",
@@ -1080,7 +1335,9 @@
             "GDPR"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PII-110"
+        "rule_id": "PII-110",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "PII_ES_DNI",
@@ -1089,227 +1346,25 @@
             "GDPR"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PII-111"
+        "rule_id": "PII-111",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
-        "name": "PII_US_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
+        "name": "PII_PASSPORT_NUMBER",
+        "regex": "\\b(?:passport(?:\\s*(?:no|num|number|#))?)\\s*[:=#]?\\s*[A-Z0-9]{6,9}\\b",
         "frameworks": [
             "GDPR",
             "DPDP",
             "CCPA"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "PII-112"
-    },
-    {
-        "name": "PII_UK_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-113"
-    },
-    {
-        "name": "PII_CA_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-114"
-    },
-    {
-        "name": "PII_AU_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-115"
-    },
-    {
-        "name": "PII_DE_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-116"
-    },
-    {
-        "name": "PII_FR_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-117"
-    },
-    {
-        "name": "PII_IT_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-118"
-    },
-    {
-        "name": "PII_ES_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-119"
-    },
-    {
-        "name": "PII_IN_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-120"
-    },
-    {
-        "name": "PII_CN_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-121"
-    },
-    {
-        "name": "PII_JP_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-122"
-    },
-    {
-        "name": "PII_BR_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-123"
-    },
-    {
-        "name": "PII_ZA_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-124"
-    },
-    {
-        "name": "PII_MX_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-125"
-    },
-    {
-        "name": "PII_RU_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-126"
-    },
-    {
-        "name": "PII_KR_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-127"
-    },
-    {
-        "name": "PII_NL_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-128"
-    },
-    {
-        "name": "PII_SE_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-129"
-    },
-    {
-        "name": "PII_CH_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-130"
-    },
-    {
-        "name": "PII_SG_PASSPORT",
-        "regex": "\\b[A-Z0-9]{7,9}\\b",
-        "frameworks": [
-            "GDPR",
-            "DPDP",
-            "CCPA"
-        ],
-        "data_class": "RESTRICTED",
-        "rule_id": "PII-131"
+        "rule_id": "PII-112",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "passport"
+        ]
     },
     {
         "name": "SEC_AWS_ACCESS_KEY",
@@ -1319,17 +1374,26 @@
             "SOC2"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "SEC-132"
+        "rule_id": "SEC-113",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "SEC_AWS_SECRET_KEY",
-        "regex": "\\b(?<![A-Za-z0-9/+=])[A-Za-z0-9/+=]{40}(?![A-Za-z0-9/+=])\\b",
+        "regex": "\\b(?:aws_secret_access_key|aws_secret_key|secret_access_key)\\s*[:=]\\s*['\\\"]?[A-Za-z0-9/+=]{40}['\\\"]?\\b",
         "frameworks": [
             "ISO 27001",
             "SOC2"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "SEC-133"
+        "rule_id": "SEC-114",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "aws_secret_access_key",
+            "aws_secret_key",
+            "secret_access_key"
+        ]
     },
     {
         "name": "SEC_GCP_API_KEY",
@@ -1339,7 +1403,9 @@
             "SOC2"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "SEC-134"
+        "rule_id": "SEC-115",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "SEC_AZURE_SAS",
@@ -1348,7 +1414,9 @@
             "ISO 27001"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "SEC-135"
+        "rule_id": "SEC-116",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "SEC_GITHUB_TOKEN",
@@ -1357,7 +1425,9 @@
             "ISO 27001"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "SEC-136"
+        "rule_id": "SEC-117",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "SEC_SLACK_TOKEN",
@@ -1366,7 +1436,9 @@
             "ISO 27001"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "SEC-137"
+        "rule_id": "SEC-118",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "SEC_STRIPE_KEY",
@@ -1376,7 +1448,9 @@
             "ISO 27001"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "SEC-138"
+        "rule_id": "SEC-119",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "SEC_RSA_PRIVATE_KEY",
@@ -1385,7 +1459,9 @@
             "ISO 27001"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "SEC-139"
+        "rule_id": "SEC-120",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "SEC_SSH_PRIVATE_KEY",
@@ -1394,7 +1470,9 @@
             "ISO 27001"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "SEC-140"
+        "rule_id": "SEC-121",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "SEC_PGP_PRIVATE_KEY",
@@ -1403,16 +1481,24 @@
             "ISO 27001"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "SEC-141"
+        "rule_id": "SEC-122",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "SEC_BASIC_AUTH",
-        "regex": "\\b(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?\\b",
+        "regex": "\\bAuthorization\\s*:\\s*Basic\\s+[A-Za-z0-9+/]{8,}={0,2}\\b",
         "frameworks": [
             "ISO 27001"
         ],
         "data_class": "INTERNAL",
-        "rule_id": "SEC-142"
+        "rule_id": "SEC-123",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "authorization",
+            "basic"
+        ]
     },
     {
         "name": "SEC_PASSWORD_VAR",
@@ -1421,7 +1507,9 @@
             "ISO 27001"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "SEC-143"
+        "rule_id": "SEC-124",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "IP_SOURCE_CODE",
@@ -1430,7 +1518,9 @@
             "IP Protection"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "IP-144"
+        "rule_id": "IP-125",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "IP_CONFIDENTIAL_MARKER",
@@ -1439,7 +1529,9 @@
             "IP Protection"
         ],
         "data_class": "INTERNAL",
-        "rule_id": "IP-145"
+        "rule_id": "IP-126",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "IP_M_A_MARKER",
@@ -1449,7 +1541,9 @@
             "SEC Insider Trading"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "IP-146"
+        "rule_id": "IP-127",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "IP_SOURCE_GOLANG",
@@ -1458,7 +1552,9 @@
             "IP Protection"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "IP-147"
+        "rule_id": "IP-128",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "IP_SOURCE_RUST",
@@ -1467,7 +1563,9 @@
             "IP Protection"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "IP-148"
+        "rule_id": "IP-129",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "IP_SOURCE_C",
@@ -1476,7 +1574,9 @@
             "IP Protection"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "IP-149"
+        "rule_id": "IP-130",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "SEC_OAUTH_TOKEN",
@@ -1486,7 +1586,9 @@
             "SOC2"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "SEC-150"
+        "rule_id": "SEC-131",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "SEC_JWT_TOKEN",
@@ -1495,7 +1597,9 @@
             "ISO 27001"
         ],
         "data_class": "RESTRICTED",
-        "rule_id": "SEC-151"
+        "rule_id": "SEC-132",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "SEC_TWILIO_API",
@@ -1504,7 +1608,9 @@
             "ISO 27001"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "SEC-152"
+        "rule_id": "SEC-133",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "SEC_SENDGRID_API",
@@ -1513,7 +1619,9 @@
             "ISO 27001"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "SEC-153"
+        "rule_id": "SEC-134",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
     },
     {
         "name": "SEC_FACEBOOK_ACCESS",
@@ -1522,6 +1630,1163 @@
             "ISO 27001"
         ],
         "data_class": "CRITICAL",
-        "rule_id": "SEC-154"
+        "rule_id": "SEC-135",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
+    },
+    {
+        "name": "SEC_OPENAI_API_KEY",
+        "regex": "\\bsk-(?:proj-)?[A-Za-z0-9_-]{32,}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-136",
+        "license": "MIT",
+        "source": "clean-room-vendor-prefix",
+        "keywords": [
+            "sk-"
+        ]
+    },
+    {
+        "name": "SEC_ANTHROPIC_API_KEY",
+        "regex": "\\bsk-ant-(?:api03|admin01)-[A-Za-z0-9_-]{40,}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-137",
+        "license": "MIT",
+        "source": "clean-room-vendor-prefix",
+        "keywords": [
+            "sk-ant-"
+        ]
+    },
+    {
+        "name": "SEC_HUGGINGFACE_TOKEN",
+        "regex": "\\bhf_[A-Za-z0-9]{34,}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-138",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "hf_"
+        ]
+    },
+    {
+        "name": "SEC_GROQ_API_KEY",
+        "regex": "\\bgsk_[A-Za-z0-9]{48,}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-139",
+        "license": "MIT",
+        "source": "clean-room-vendor-prefix",
+        "keywords": [
+            "gsk_"
+        ]
+    },
+    {
+        "name": "SEC_PERPLEXITY_API_KEY",
+        "regex": "\\bpplx-[A-Za-z0-9]{40,}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-140",
+        "license": "MIT",
+        "source": "clean-room-vendor-prefix",
+        "keywords": [
+            "pplx-"
+        ]
+    },
+    {
+        "name": "SEC_AWS_SESSION_TOKEN",
+        "regex": "\\b(?:aws_session_token)\\s*[:=]\\s*['\\\"]?[A-Za-z0-9/+=]{100,}['\\\"]?\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-141",
+        "license": "MIT",
+        "source": "clean-room-context",
+        "keywords": [
+            "aws_session_token"
+        ]
+    },
+    {
+        "name": "SEC_AWS_MWS_KEY",
+        "regex": "\\bamzn\\.mws\\.[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-142",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "amzn.mws."
+        ]
+    },
+    {
+        "name": "SEC_AZURE_CLIENT_SECRET",
+        "regex": "\\b(?:azure_client_secret|client_secret)\\s*[:=]\\s*['\\\"]?[A-Za-z0-9~._-]{32,45}['\\\"]?\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-143",
+        "license": "MIT",
+        "source": "clean-room-context",
+        "keywords": [
+            "azure_client_secret",
+            "client_secret"
+        ]
+    },
+    {
+        "name": "SEC_DIGITALOCEAN_PAT",
+        "regex": "\\bdop_v1_[a-f0-9]{64}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-144",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "dop_v1_"
+        ]
+    },
+    {
+        "name": "SEC_DIGITALOCEAN_OAUTH",
+        "regex": "\\bdoo_v1_[a-f0-9]{64}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-145",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "doo_v1_"
+        ]
+    },
+    {
+        "name": "SEC_CLOUDFLARE_API_TOKEN",
+        "regex": "\\b(?:cloudflare_api_token|cf_api_token)\\s*[:=]\\s*['\\\"]?[A-Za-z0-9_-]{38,44}['\\\"]?\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-146",
+        "license": "MIT",
+        "source": "clean-room-context",
+        "keywords": [
+            "cloudflare_api_token",
+            "cf_api_token"
+        ]
+    },
+    {
+        "name": "SEC_DATABRICKS_TOKEN",
+        "regex": "\\bdapi[a-f0-9]{32}(?:-\\d)?\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-147",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "dapi"
+        ]
+    },
+    {
+        "name": "SEC_HEROKU_API_KEY",
+        "regex": "\\b(?:heroku_api_key|heroku_key)\\s*[:=]\\s*['\\\"]?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}['\\\"]?\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-148",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "heroku"
+        ]
+    },
+    {
+        "name": "SEC_NPM_TOKEN",
+        "regex": "\\bnpm_[A-Za-z0-9]{36}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-149",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "npm_"
+        ]
+    },
+    {
+        "name": "SEC_PYPI_TOKEN",
+        "regex": "\\bpypi-AgEIcHlwaS5vcmc[A-Za-z0-9\\-_]{50,}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-150",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "pypi-"
+        ]
+    },
+    {
+        "name": "SEC_DOCKER_HUB_TOKEN",
+        "regex": "\\bdckr_pat_[A-Za-z0-9_-]{27,}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-151",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "dckr_pat_"
+        ]
+    },
+    {
+        "name": "SEC_HASHICORP_TERRAFORM_TOKEN",
+        "regex": "\\b[a-z0-9]{14}\\.atlasv1\\.[a-z0-9\\-_=]{60,70}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-152",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "atlasv1"
+        ]
+    },
+    {
+        "name": "SEC_HASHICORP_VAULT_TOKEN",
+        "regex": "\\bhv[bs]\\.[A-Za-z0-9_-]{24,}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-153",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "hvs.",
+            "hvb."
+        ]
+    },
+    {
+        "name": "SEC_GITHUB_FINE_GRAINED_PAT",
+        "regex": "\\bgithub_pat_[A-Za-z0-9]{22}_[A-Za-z0-9]{59}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-154",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "github_pat_"
+        ]
+    },
+    {
+        "name": "SEC_GITLAB_PAT",
+        "regex": "\\bglpat-[A-Za-z0-9\\-_]{20,}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-155",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "glpat-"
+        ]
+    },
+    {
+        "name": "SEC_GITLAB_RUNNER_TOKEN",
+        "regex": "\\bglrt-[A-Za-z0-9\\-_]{20,}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-156",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "glrt-"
+        ]
+    },
+    {
+        "name": "SEC_ATLASSIAN_API_TOKEN",
+        "regex": "\\bATATT3xFfGF0[A-Za-z0-9\\-_=]{40,}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-157",
+        "license": "MIT",
+        "source": "clean-room-vendor-prefix",
+        "keywords": [
+            "atatt3x"
+        ]
+    },
+    {
+        "name": "SEC_BITBUCKET_APP_PASSWORD",
+        "regex": "\\bATBB[A-Za-z0-9]{24,}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-158",
+        "license": "MIT",
+        "source": "clean-room-vendor-prefix",
+        "keywords": [
+            "atbb"
+        ]
+    },
+    {
+        "name": "SEC_SLACK_WEBHOOK",
+        "regex": "https://hooks\\.slack\\.com/services/T[A-Z0-9]{8,}/B[A-Z0-9]{8,}/[A-Za-z0-9]{24}",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-159",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "hooks.slack.com"
+        ]
+    },
+    {
+        "name": "SEC_DISCORD_WEBHOOK",
+        "regex": "https://(?:canary\\.|ptb\\.)?discord(?:app)?\\.com/api/webhooks/\\d{17,20}/[A-Za-z0-9_-]{60,70}",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-160",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "discord"
+        ]
+    },
+    {
+        "name": "SEC_TELEGRAM_BOT_TOKEN",
+        "regex": "\\b\\d{8,10}:[A-Za-z0-9_-]{35}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-161",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            ":"
+        ]
+    },
+    {
+        "name": "SEC_MAILGUN_API_KEY",
+        "regex": "\\bkey-[0-9a-f]{32}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-162",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "key-"
+        ]
+    },
+    {
+        "name": "SEC_MAILCHIMP_API_KEY",
+        "regex": "\\b[0-9a-f]{32}-us\\d{1,2}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-163",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "-us"
+        ]
+    },
+    {
+        "name": "SEC_HUBSPOT_API_KEY",
+        "regex": "\\bpat-(?:na1|eu1)-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-164",
+        "license": "MIT",
+        "source": "clean-room-vendor-prefix",
+        "keywords": [
+            "pat-na1-",
+            "pat-eu1-"
+        ]
+    },
+    {
+        "name": "SEC_SHOPIFY_ACCESS_TOKEN",
+        "regex": "\\bshpat_[a-fA-F0-9]{32}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-165",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "shpat_"
+        ]
+    },
+    {
+        "name": "SEC_SHOPIFY_CUSTOM_APP_TOKEN",
+        "regex": "\\bshpca_[a-fA-F0-9]{32}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-166",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "shpca_"
+        ]
+    },
+    {
+        "name": "SEC_SQUARE_ACCESS_TOKEN",
+        "regex": "\\bsq0atp-[A-Za-z0-9\\-_]{22}\\b",
+        "frameworks": [
+            "PCI-DSS",
+            "ISO 27001"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-167",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "sq0atp-"
+        ]
+    },
+    {
+        "name": "SEC_SQUARE_OAUTH_SECRET",
+        "regex": "\\bsq0csp-[A-Za-z0-9\\-_]{43}\\b",
+        "frameworks": [
+            "PCI-DSS",
+            "ISO 27001"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-168",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "sq0csp-"
+        ]
+    },
+    {
+        "name": "SEC_LINEAR_API_KEY",
+        "regex": "\\blin_api_[A-Za-z0-9]{40}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-169",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "lin_api_"
+        ]
+    },
+    {
+        "name": "SEC_NOTION_TOKEN",
+        "regex": "\\bsecret_[A-Za-z0-9]{43}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-170",
+        "license": "MIT",
+        "source": "clean-room-vendor-prefix",
+        "keywords": [
+            "secret_"
+        ]
+    },
+    {
+        "name": "SEC_AIRTABLE_API_KEY",
+        "regex": "\\bpat[A-Za-z0-9]{14}\\.[a-f0-9]{64}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-171",
+        "license": "MIT",
+        "source": "clean-room-vendor-prefix",
+        "keywords": [
+            "pat"
+        ]
+    },
+    {
+        "name": "SEC_SUPABASE_SERVICE_KEY",
+        "regex": "\\bsbp_[a-f0-9]{40}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-172",
+        "license": "MIT",
+        "source": "clean-room-vendor-prefix",
+        "keywords": [
+            "sbp_"
+        ]
+    },
+    {
+        "name": "SEC_VERCEL_TOKEN",
+        "regex": "\\b(?:vercel_token|vercel_api_token)\\s*[:=]\\s*['\\\"]?[A-Za-z0-9]{24,}['\\\"]?\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-173",
+        "license": "MIT",
+        "source": "clean-room-context",
+        "keywords": [
+            "vercel"
+        ]
+    },
+    {
+        "name": "SEC_NETLIFY_TOKEN",
+        "regex": "\\b(?:netlify_auth_token|netlify_token)\\s*[:=]\\s*['\\\"]?[A-Za-z0-9_-]{32,}['\\\"]?\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-174",
+        "license": "MIT",
+        "source": "clean-room-context",
+        "keywords": [
+            "netlify"
+        ]
+    },
+    {
+        "name": "SEC_SENTRY_AUTH_TOKEN",
+        "regex": "\\bsntrys_[A-Za-z0-9+/=]{40,}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-175",
+        "license": "MIT",
+        "source": "clean-room-vendor-prefix",
+        "keywords": [
+            "sntrys_"
+        ]
+    },
+    {
+        "name": "SEC_DATADOG_API_KEY",
+        "regex": "\\b(?:dd_api_key|datadog_api_key)\\s*[:=]\\s*['\\\"]?[a-f0-9]{32}['\\\"]?\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-176",
+        "license": "MIT",
+        "source": "clean-room-context",
+        "keywords": [
+            "dd_api_key",
+            "datadog_api_key"
+        ]
+    },
+    {
+        "name": "SEC_NEWRELIC_USER_KEY",
+        "regex": "\\bNRAK-[A-Z0-9]{27}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-177",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "nrak-"
+        ]
+    },
+    {
+        "name": "SEC_GRAFANA_SERVICE_TOKEN",
+        "regex": "\\bglsa_[A-Za-z0-9]{32}_[a-f0-9]{8}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-178",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "glsa_"
+        ]
+    },
+    {
+        "name": "SEC_PAGERDUTY_API_KEY",
+        "regex": "\\bpagerduty[_-]?api[_-]?key\\s*[:=]\\s*['\\\"]?[A-Za-z0-9+_-]{20}['\\\"]?\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-179",
+        "license": "MIT",
+        "source": "clean-room-context",
+        "keywords": [
+            "pagerduty"
+        ]
+    },
+    {
+        "name": "SEC_MAPBOX_SECRET_TOKEN",
+        "regex": "\\bsk\\.eyJ[A-Za-z0-9_-]{40,}\\.[A-Za-z0-9_-]{10,}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-180",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "sk.eyj"
+        ]
+    },
+    {
+        "name": "SEC_AGE_SECRET_KEY",
+        "regex": "\\bAGE-SECRET-KEY-1[QPZRY9X8GF2TVDW0S3JN54KHCE6MUA7L]{58}\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-181",
+        "license": "Apache-2.0",
+        "source": "kingfisher-style-pattern",
+        "keywords": [
+            "age-secret-key-1"
+        ]
+    },
+    {
+        "name": "SEC_EC_PRIVATE_KEY",
+        "regex": "-----BEGIN EC PRIVATE KEY-----",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-182",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "begin ec private key"
+        ]
+    },
+    {
+        "name": "SEC_DSA_PRIVATE_KEY",
+        "regex": "-----BEGIN DSA PRIVATE KEY-----",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-183",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "begin dsa private key"
+        ]
+    },
+    {
+        "name": "SEC_PKCS8_PRIVATE_KEY",
+        "regex": "-----BEGIN (?:ENCRYPTED )?PRIVATE KEY-----",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-184",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "private key-----"
+        ]
+    },
+    {
+        "name": "SEC_DB_POSTGRES_URI",
+        "regex": "\\bpostgres(?:ql)?://[^:\\s/]+:[^@\\s/]+@[^\\s/]+(?::\\d+)?/[^\\s\\\"']+\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-185",
+        "license": "MIT",
+        "source": "clean-room-uri",
+        "keywords": [
+            "postgres"
+        ]
+    },
+    {
+        "name": "SEC_DB_MYSQL_URI",
+        "regex": "\\bmysql://[^:\\s/]+:[^@\\s/]+@[^\\s/]+(?::\\d+)?/[^\\s\\\"']+\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-186",
+        "license": "MIT",
+        "source": "clean-room-uri",
+        "keywords": [
+            "mysql://"
+        ]
+    },
+    {
+        "name": "SEC_DB_MONGODB_URI",
+        "regex": "\\bmongodb(?:\\+srv)?://[^:\\s/]+:[^@\\s/]+@[^\\s/]+\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-187",
+        "license": "MIT",
+        "source": "clean-room-uri",
+        "keywords": [
+            "mongodb"
+        ]
+    },
+    {
+        "name": "SEC_DB_REDIS_URI",
+        "regex": "\\brediss?://[^:\\s/]*:[^@\\s/]+@[^\\s/]+(?::\\d+)?\\b",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-188",
+        "license": "MIT",
+        "source": "clean-room-uri",
+        "keywords": [
+            "redis"
+        ]
+    },
+    {
+        "name": "SEC_JDBC_CONNECTION_STRING",
+        "regex": "\\bjdbc:[a-z0-9+]+://[^\\s\\\"']*(?:password|pwd)=[^\\s&\\\"']+",
+        "frameworks": [
+            "ISO 27001",
+            "SOC2"
+        ],
+        "data_class": "CRITICAL",
+        "rule_id": "SEC-189",
+        "license": "MIT",
+        "source": "clean-room-uri",
+        "keywords": [
+            "jdbc:"
+        ]
+    },
+    {
+        "name": "SEC_STRIPE_RESTRICTED_KEY",
+        "regex": "\\brk_test_[0-9a-zA-Z]{24,}\\b",
+        "frameworks": [
+            "PCI-DSS",
+            "ISO 27001"
+        ],
+        "data_class": "CONFIDENTIAL",
+        "rule_id": "SEC-190",
+        "license": "MIT",
+        "source": "gitleaks-compatible-pattern",
+        "keywords": [
+            "rk_test_"
+        ]
+    },
+    {
+        "name": "PII_US_ITIN",
+        "regex": "\\b(?:itin)\\s*[:=#]?\\s*9\\d{2}-(?:7[0-9]|8[0-8]|9[0-2]|9[4-9])-\\d{4}\\b",
+        "frameworks": [
+            "CCPA",
+            "GLBA"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "PII-191",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "itin"
+        ]
+    },
+    {
+        "name": "PII_US_DRIVERS_LICENSE",
+        "regex": "\\b(?:driver'?s?\\s*licen[cs]e|dl)\\s*(?:no|num|number|#)?\\s*[:=#]?\\s*[A-Z0-9-]{6,15}\\b",
+        "frameworks": [
+            "CCPA"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "PII-192",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "driver",
+            "license",
+            "licence"
+        ]
+    },
+    {
+        "name": "PII_IN_VOTER_ID",
+        "regex": "\\b(?:epic|voter\\s*id)\\s*[:=#]?\\s*[A-Z]{3}\\d{7}\\b",
+        "frameworks": [
+            "DPDP"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "PII-193",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "epic",
+            "voter"
+        ]
+    },
+    {
+        "name": "PII_IN_IFSC",
+        "regex": "\\b(?:ifsc)\\s*[:=#]?\\s*[A-Z]{4}0[A-Z0-9]{6}\\b",
+        "frameworks": [
+            "DPDP",
+            "SOX"
+        ],
+        "data_class": "CONFIDENTIAL",
+        "rule_id": "FIN-194",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "ifsc"
+        ]
+    },
+    {
+        "name": "PII_IN_GSTIN",
+        "regex": "\\b\\d{2}[A-Z]{5}\\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\\b",
+        "frameworks": [
+            "DPDP",
+            "SOX"
+        ],
+        "data_class": "CONFIDENTIAL",
+        "rule_id": "FIN-195",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
+    },
+    {
+        "name": "PII_IN_UPI_ID",
+        "regex": "\\b(?:upi)\\s*[:=#]?\\s*[a-zA-Z0-9._-]{2,256}@[a-zA-Z]{2,64}\\b",
+        "frameworks": [
+            "DPDP",
+            "PCI-DSS"
+        ],
+        "data_class": "CONFIDENTIAL",
+        "rule_id": "FIN-196",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "upi"
+        ]
+    },
+    {
+        "name": "PII_SA_IQAMA",
+        "regex": "\\b(?:iqama)\\s*[:=#]?\\s*2\\d{9}\\b",
+        "frameworks": [
+            "PDPL",
+            "SAMA"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "PII-197",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "iqama"
+        ]
+    },
+    {
+        "name": "PII_AE_EMIRATES_ID",
+        "regex": "\\b784-\\d{4}-\\d{7}-\\d\\b",
+        "frameworks": [
+            "GDPR"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "PII-198",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
+    },
+    {
+        "name": "PII_BR_CPF",
+        "regex": "\\b\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}\\b",
+        "frameworks": [
+            "GDPR"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "PII-199",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
+    },
+    {
+        "name": "PII_BR_CNPJ",
+        "regex": "\\b\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2}\\b",
+        "frameworks": [
+            "GDPR",
+            "SOX"
+        ],
+        "data_class": "CONFIDENTIAL",
+        "rule_id": "FIN-200",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
+    },
+    {
+        "name": "PII_EU_VAT_DE",
+        "regex": "\\bDE\\d{9}\\b",
+        "frameworks": [
+            "GDPR",
+            "SOX"
+        ],
+        "data_class": "CONFIDENTIAL",
+        "rule_id": "FIN-201",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
+    },
+    {
+        "name": "PII_EU_VAT_FR",
+        "regex": "\\bFR[A-HJ-NP-Z0-9]{2}\\d{9}\\b",
+        "frameworks": [
+            "GDPR",
+            "SOX"
+        ],
+        "data_class": "CONFIDENTIAL",
+        "rule_id": "FIN-202",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
+    },
+    {
+        "name": "PII_NL_BSN",
+        "regex": "\\b(?:bsn|burgerservicenummer)\\s*[:=#]?\\s*\\d{9}\\b",
+        "frameworks": [
+            "GDPR"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "PII-203",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "bsn",
+            "burgerservicenummer"
+        ]
+    },
+    {
+        "name": "PII_PL_PESEL",
+        "regex": "\\b(?:pesel)\\s*[:=#]?\\s*\\d{11}\\b",
+        "frameworks": [
+            "GDPR"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "PII-204",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "pesel"
+        ]
+    },
+    {
+        "name": "PII_SE_PERSONNUMMER",
+        "regex": "\\b(?:personnummer)\\s*[:=#]?\\s*(?:19|20)?\\d{6}[-+]\\d{4}\\b",
+        "frameworks": [
+            "GDPR"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "PII-205",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "personnummer"
+        ]
+    },
+    {
+        "name": "PII_ES_NIE",
+        "regex": "\\b[XYZ]\\d{7}[A-Z]\\b",
+        "frameworks": [
+            "GDPR"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "PII-206",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
+    },
+    {
+        "name": "PII_SG_NRIC",
+        "regex": "\\b[STFG]\\d{7}[A-Z]\\b",
+        "frameworks": [
+            "GDPR"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "PII-207",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room"
+    },
+    {
+        "name": "PII_KR_RRN",
+        "regex": "\\b(?:rrn|resident\\s*registration)\\s*[:=#]?\\s*\\d{6}-[1-4]\\d{6}\\b",
+        "frameworks": [
+            "GDPR"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "PII-208",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "rrn",
+            "resident registration"
+        ]
+    },
+    {
+        "name": "PHI_MRN_CONTEXT",
+        "regex": "\\b(?:mrn|medical\\s*record(?:\\s*(?:no|num|number|#))?)\\s*[:=#]?\\s*[A-Z0-9-]{6,14}\\b",
+        "frameworks": [
+            "HIPAA",
+            "HITECH"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "PHI-209",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "mrn",
+            "medical record"
+        ]
+    },
+    {
+        "name": "PHI_HEALTH_PLAN_ID",
+        "regex": "\\b(?:member\\s*id|health\\s*plan\\s*id|subscriber\\s*id)\\s*[:=#]?\\s*[A-Z0-9-]{7,16}\\b",
+        "frameworks": [
+            "HIPAA",
+            "HITECH"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "PHI-210",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "member id",
+            "health plan",
+            "subscriber id"
+        ]
+    },
+    {
+        "name": "FIN_US_ROUTING_CONTEXT",
+        "regex": "\\b(?:routing(?:\\s*(?:no|num|number|#))?|aba)\\s*[:=#]?\\s*(?:0[0-9]|1[0-2]|2[1-9]|3[0-2]|6[1-9]|7[0-2]|80)\\d{7}\\b",
+        "frameworks": [
+            "SOX",
+            "GLBA"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "FIN-211",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "routing",
+            "aba"
+        ]
+    },
+    {
+        "name": "FIN_WIRE_ACCOUNT_CONTEXT",
+        "regex": "\\b(?:bank\\s*account|acct|account\\s*(?:no|num|number|#))\\s*[:=#]?\\s*\\d{8,17}\\b",
+        "frameworks": [
+            "SOX",
+            "GLBA",
+            "PCI-DSS"
+        ],
+        "data_class": "RESTRICTED",
+        "rule_id": "FIN-212",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "bank account",
+            "acct",
+            "account"
+        ]
+    },
+    {
+        "name": "FIN_IBAN_GENERIC_CONTEXT",
+        "regex": "\\b(?:iban)\\s*[:=#]?\\s*[A-Z]{2}\\d{2}[A-Z0-9 ]{11,30}\\b",
+        "frameworks": [
+            "GDPR",
+            "SOX",
+            "SAMA"
+        ],
+        "data_class": "CONFIDENTIAL",
+        "rule_id": "FIN-213",
+        "license": "MIT",
+        "source": "aepttasshield-clean-room",
+        "keywords": [
+            "iban"
+        ],
+        "validator": "iban_mod97"
     }
 ]

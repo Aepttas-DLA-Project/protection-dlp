@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field
 from enum import Enum
 from typing import Optional, Dict
 
@@ -10,9 +10,12 @@ class EventType(str, Enum):
     FILE_RENAMED = "FILE_RENAMED"
     USB_CONNECTED = "USB_CONNECTED"
     USB_DISCONNECTED = "USB_DISCONNECTED"
+    USB_STORAGE_MOUNTED = "USB_STORAGE_MOUNTED"
+    USB_STORAGE_UNMOUNTED = "USB_STORAGE_UNMOUNTED"
     FILE_TRANSFER_TO_USB = "FILE_TRANSFER_TO_USB"
     FILE_TRANSFER_FROM_USB = "FILE_TRANSFER_FROM_USB"
     CLIPBOARD_COPIED = "CLIPBOARD_COPIED"
+    SENSITIVE_PRINT_BLOCKED = "SENSITIVE_PRINT_BLOCKED"
     
     # GenAI / LLM Guard
     PROMPT_BLOCKED = "PROMPT_BLOCKED"
@@ -20,6 +23,7 @@ class EventType(str, Enum):
     
     # Cloud / CASB
     PUBLIC_SHARE_CREATED = "PUBLIC_SHARE_CREATED"
+    PUBLIC_SHARE_REVOKED = "PUBLIC_SHARE_REVOKED"
     UNAPPROVED_SAAS_LOGIN = "UNAPPROVED_SAAS_LOGIN"
     
     # Email DLP
@@ -60,6 +64,8 @@ class Action(str, Enum):
     CLASSIFY = "CLASSIFY"
 
 class EndpointEvent(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
     # Base Fields
     event_id: str
     timestamp: str
@@ -89,5 +95,8 @@ class EndpointEvent(BaseModel):
     file_name: Optional[str] = None
     drive_letter: Optional[str] = None
     source_path: Optional[str] = None
-    dest_path: Optional[str] = None
+    dest_path: Optional[str] = Field(
+        default=None,
+        validation_alias=AliasChoices("dest_path", "destination_path"),
+    )
     metadata: Optional[Dict] = None

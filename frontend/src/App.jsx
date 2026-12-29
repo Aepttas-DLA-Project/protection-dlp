@@ -69,16 +69,35 @@ const API_KEY_DEFAULT = 'aepttas-shield-secret-internship-key';
 function App() {
   const [activeView, setActiveView] = useState('dashboard');
   const [moduleName, setModuleName] = useState('Dashboard');
-  const [apiBase, setApiBase] = useState(API_BASE_DEFAULT);
-  const [apiKey, setApiKey] = useState(API_KEY_DEFAULT);
+  const [apiBase, setApiBase] = useState(() => localStorage.getItem('aepttas_api_base') || API_BASE_DEFAULT);
+  const [apiKey, setApiKey] = useState(() => localStorage.getItem('aepttas_api_key') || API_KEY_DEFAULT);
 
-  // Core Data States from Backend
+  // Core Data States from Backend (100% live, zero mock/demo data)
   const [events, setEvents] = useState([]);
   const [stats, setStats] = useState(null);
   const [health, setHealth] = useState('loading');
   const [policies, setPolicies] = useState([]);
+  const [policySource, setPolicySource] = useState('');
+  const [policyVersion, setPolicyVersion] = useState('');
+  const [enginePolicies, setEnginePolicies] = useState([]);
+  const [policyAuditLogs, setPolicyAuditLogs] = useState([]);
+  const [complianceSummary, setComplianceSummary] = useState([]);
+  const [complianceControls, setComplianceControls] = useState([]);
+  const [complianceHistory, setComplianceHistory] = useState([]);
+  const [registeredAgents, setRegisteredAgents] = useState([]);
+  const [integrations, setIntegrations] = useState([]);
+  const [classifications, setClassifications] = useState([]);
   const [userRiskScores, setUserRiskScores] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
+
+  // Policy Engine Live Create State
+  const [newPolRuleId, setNewPolRuleId] = useState('');
+  const [newPolName, setNewPolName] = useState('');
+  const [newPolChannel, setNewPolChannel] = useState('*');
+  const [newPolDataClass, setNewPolDataClass] = useState('RESTRICTED');
+  const [newPolAction, setNewPolAction] = useState('BLOCK');
+  const [newPolPriority, setNewPolPriority] = useState(25);
+  const [newPolStatus, setNewPolStatus] = useState(null);
 
   // Selected Item Drawer / Modal state
   const [selectedIncident, setSelectedIncident] = useState(null);
@@ -135,50 +154,107 @@ function App() {
   const [edmResult, setEdmResult] = useState(null);
   const [edmLoading, setEdmLoading] = useState(false);
 
-  // Master Data Fetching Function
+  // Master Data Fetching Function (100% live backend APIs, zero mock data)
   const fetchData = async () => {
     try {
-      // 1. Health check
-      const hRes = await fetch('http://127.0.0.1:8000/health');
-      if (hRes.ok) {
-        setHealth('healthy');
-      } else {
-        setHealth('error');
-      }
+      const origin = apiBase.replace(/\/api\/v1\/?$/, '');
+      const hRes = await fetch(`${origin}/health`);
+      setHealth(hRes.ok ? 'healthy' : 'error');
 
       const headers = { 'X-API-Key': apiKey };
 
-      // 2. Events
-      const eRes = await fetch(`${apiBase}/events`, { headers });
-      if (eRes.ok) {
-        const data = await eRes.json();
-        setEvents(data);
-      }
+      const [
+        eRes,
+        sRes,
+        pRes,
+        uRes,
+        peRes,
+        peAuditRes,
+        csRes,
+        ccRes,
+        chRes,
+        agRes,
+        intRes,
+        clsRes,
+      ] = await Promise.all([
+        fetch(`${apiBase}/events`, { headers }).catch(() => null),
+        fetch(`${apiBase}/stats`, { headers }).catch(() => null),
+        fetch(`${apiBase}/policies/sync`, { headers }).catch(() => null),
+        fetch(`${apiBase}/ueba/risk_scores`, { headers }).catch(() => null),
+        fetch(`${apiBase}/policy-engine/policies`, { headers }).catch(() => null),
+        fetch(`${apiBase}/policy-engine/audit-log?limit=50`, { headers }).catch(() => null),
+        fetch(`${apiBase}/compliance/summary`, { headers }).catch(() => null),
+        fetch(`${apiBase}/compliance/controls`, { headers }).catch(() => null),
+        fetch(`${apiBase}/compliance/audit-history?limit=50`, { headers }).catch(() => null),
+        fetch(`${apiBase}/agents`, { headers }).catch(() => null),
+        fetch(`${apiBase}/integrations`, { headers }).catch(() => null),
+        fetch(`${apiBase}/classifications`, { headers }).catch(() => null),
+      ]);
 
-      // 3. Stats
-      const sRes = await fetch(`${apiBase}/stats`, { headers });
-      if (sRes.ok) {
-        const data = await sRes.json();
-        setStats(data);
-      }
-
-      // 4. Policies Sync
-      const pRes = await fetch(`${apiBase}/policies/sync`, { headers });
-      if (pRes.ok) {
+      if (eRes?.ok) setEvents(await eRes.json());
+      if (sRes?.ok) setStats(await sRes.json());
+      if (pRes?.ok) {
         const data = await pRes.json();
         setPolicies(data.rules || []);
+        setPolicySource(data.source || '');
+        setPolicyVersion(data.version || '');
       }
-
-      // 5. UEBA Risk Scores
-      const uRes = await fetch(`${apiBase}/ueba/risk_scores`, { headers });
-      if (uRes.ok) {
+      if (uRes?.ok) {
         const data = await uRes.json();
         setUserRiskScores(data.risk_scores || []);
       }
+      if (peRes?.ok) setEnginePolicies(await peRes.json());
+      if (peAuditRes?.ok) setPolicyAuditLogs(await peAuditRes.json());
+      if (csRes?.ok) setComplianceSummary(await csRes.json());
+      if (ccRes?.ok) setComplianceControls(await ccRes.json());
+      if (chRes?.ok) setComplianceHistory(await chRes.json());
+      if (agRes?.ok) setRegisteredAgents(await agRes.json());
+      if (intRes?.ok) setIntegrations(await intRes.json());
+      if (clsRes?.ok) setClassifications(await clsRes.json());
     } catch (err) {
       console.error('API Fetch Error:', err);
       setHealth('error');
     }
+  };
+
+  const handleCreatePolicy = async () => {
+    if (!newPolRuleId.trim() || !newPolName.trim()) {
+      setNewPolStatus('Rule ID and Policy Name are required.');
+      return;
+    }
+    try {
+      const res = await fetch(`${apiBase}/policy-engine/policies`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-API-Key': apiKey },
+        body: JSON.stringify({
+          rule_id: newPolRuleId.trim(),
+          name: newPolName.trim(),
+          channel: newPolChannel,
+          data_class: newPolDataClass,
+          action: newPolAction,
+          severity: newPolAction === 'BLOCK' ? 'CRITICAL' : 'HIGH',
+          priority: Number(newPolPriority) || 100,
+          is_enabled: true,
+        }),
+      });
+      if (res.ok) {
+        setNewPolStatus('Policy created and versioned.');
+        setNewPolRuleId('');
+        setNewPolName('');
+        fetchData();
+      } else {
+        const err = await res.json().catch(() => ({}));
+        setNewPolStatus(err.detail || 'Failed to create policy.');
+      }
+    } catch (e) {
+      setNewPolStatus(`Error: ${e.message}`);
+    }
+  };
+
+  const handleSaveSettings = () => {
+    localStorage.setItem('aepttas_api_base', apiBase);
+    localStorage.setItem('aepttas_api_key', apiKey);
+    fetchData();
   };
 
   useEffect(() => {
@@ -432,36 +508,54 @@ function App() {
     setEdmLoading(false);
   };
 
-  // Group events by hostname for Endpoints View
+  // Merge registered agents from DB with hostnames observed in live events (zero fake entries)
   const endpointsList = React.useMemo(() => {
     const map = {};
+    registeredAgents.forEach(ag => {
+      const host = ag.hostname || ag.agent_id;
+      map[host] = {
+        hostname: host,
+        last_event: ag.last_heartbeat_at || ag.registered_at,
+        total_events: 0,
+        incidents: 0,
+        status: ag.status || 'ONLINE',
+        platform: [ag.os_name, ag.os_version, ag.agent_version].filter(Boolean).join(' ') || 'Endpoint Agent'
+      };
+    });
     events.forEach(e => {
-      const host = e.hostname || 'Local-Windows-Agent';
+      const host = e.hostname;
+      if (!host) return;
       if (!map[host]) {
         map[host] = {
           hostname: host,
           last_event: e.timestamp,
           total_events: 0,
           incidents: 0,
-          platform: 'Windows 11 Enterprise (Agent v2.1)'
+          status: 'OBSERVED',
+          platform: e.process_name || 'Observed Host'
         };
       }
       map[host].total_events++;
       if (e.severity === 'HIGH' || e.severity === 'CRITICAL') {
         map[host].incidents++;
       }
+      if (!map[host].last_event || new Date(e.timestamp) > new Date(map[host].last_event)) {
+        map[host].last_event = e.timestamp;
+      }
     });
-    // Ensure default agent is displayed
-    if (Object.keys(map).length === 0) {
-      map['Local-Windows-Agent'] = {
-        hostname: 'Local-Windows-Agent',
-        last_event: new Date().toISOString(),
-        total_events: 0,
-        incidents: 0,
-        platform: 'Windows 11 Enterprise (Rust Agent v2.1)'
-      };
-    }
     return Object.values(map);
+  }, [events, registeredAgents]);
+
+  // Real-time channel vector breakdown for Risk Analytics
+  const channelRiskBreakdown = React.useMemo(() => {
+    const counts = {};
+    events.forEach(e => {
+      const ch = e.channel || 'Endpoint';
+      if (!counts[ch]) counts[ch] = { channel: ch, total: 0, high_crit: 0 };
+      counts[ch].total++;
+      if (e.severity === 'HIGH' || e.severity === 'CRITICAL') counts[ch].high_crit++;
+    });
+    return Object.values(counts).sort((a, b) => b.high_crit - a.high_crit || b.total - a.total);
   }, [events]);
 
   return (
@@ -554,7 +648,7 @@ function App() {
             <span className={`status-dot ${health === 'healthy' ? '' : 'error'}`}></span>
             <div>
               <div className="status-title">FastAPI Backend</div>
-              <div className="status-text">{health === 'healthy' ? 'Connected (127.0.0.1:8000)' : 'Backend connection error'}</div>
+              <div className="status-text">{health === 'healthy' ? `Connected (${apiBase.replace(/\/api\/v1\/?$/, '')})` : 'Backend connection error'}</div>
             </div>
           </div>
         </div>
@@ -727,16 +821,18 @@ function App() {
                     </tr>
                   </thead>
                   <tbody>
-                    {endpointsList.map((ep, i) => (
+                    {endpointsList.length > 0 ? endpointsList.map((ep, i) => (
                       <tr key={i}>
                         <td style={{ fontWeight: '700', color: 'white' }}>{ep.hostname}</td>
                         <td>{ep.platform}</td>
-                        <td><span className="action-badge action-ALLOW">ONLINE / ACTIVE</span></td>
+                        <td><span className="action-badge action-ALLOW">{ep.status || 'ONLINE'}</span></td>
                         <td>{ep.total_events}</td>
                         <td>{ep.incidents > 0 ? <span className="action-badge action-BLOCK">{ep.incidents} Incidents</span> : <span className="action-badge action-ALLOW">0</span>}</td>
-                        <td>{new Date(ep.last_event).toLocaleString()}</td>
+                        <td>{ep.last_event ? new Date(ep.last_event).toLocaleString() : 'N/A'}</td>
                       </tr>
-                    ))}
+                    )) : (
+                      <tr><td colSpan={6} style={{ textAlign: 'center', color: '#64748b' }}>No endpoint agents registered or observed yet.</td></tr>
+                    )}
                   </tbody>
                 </table>
               </div>
@@ -1272,7 +1368,7 @@ function App() {
                       {events.filter(e => e.channel === 'Discovery' || e.event_type?.includes('SENSITIVE_DATA')).map((e, i) => (
                         <tr key={i}>
                           <td>{new Date(e.timestamp).toLocaleString()}</td>
-                          <td>{e.metadata?.file_path || e.source_path || 'C:\\Finance\\Q4.xlsx'}</td>
+                          <td>{e.metadata?.file_path || e.source_path || 'N/A'}</td>
                           <td>{e.hostname}</td>
                           <td>{e.rule_id || 'DISC-001'}</td>
                           <td><span className={`badge badge-${e.severity}`}>{e.severity}</span></td>
@@ -1300,17 +1396,17 @@ function App() {
               <div className="grid-3" style={{ marginBottom: '20px' }}>
                 <div style={{ background: '#0e182e', padding: '16px', borderRadius: '10px', borderLeft: '4px solid #ef4444' }}>
                   <div style={{ fontSize: '10px', color: '#94a3b8' }}>RESTRICTED DATA</div>
-                  <div style={{ fontSize: '22px', fontWeight: '800', color: 'white', marginTop: '6px' }}>{events.filter(e => e.data_class === 'RESTRICTED').length} Files</div>
+                  <div style={{ fontSize: '22px', fontWeight: '800', color: 'white', marginTop: '6px' }}>{classifications.filter(c => c.data_class === 'RESTRICTED').length || events.filter(e => e.data_class === 'RESTRICTED').length} Items</div>
                   <div style={{ fontSize: '9px', color: '#f87171', marginTop: '4px' }}>SSNs, Credit Cards, Medical Records</div>
                 </div>
                 <div style={{ background: '#0e182e', padding: '16px', borderRadius: '10px', borderLeft: '4px solid #f97316' }}>
                   <div style={{ fontSize: '10px', color: '#94a3b8' }}>CRITICAL DATA</div>
-                  <div style={{ fontSize: '22px', fontWeight: '800', color: 'white', marginTop: '6px' }}>{events.filter(e => e.data_class === 'CRITICAL').length} Files</div>
+                  <div style={{ fontSize: '22px', fontWeight: '800', color: 'white', marginTop: '6px' }}>{classifications.filter(c => c.data_class === 'CRITICAL').length || events.filter(e => e.data_class === 'CRITICAL').length} Items</div>
                   <div style={{ fontSize: '9px', color: '#fb923c', marginTop: '4px' }}>API Keys, Credentials, CVV Codes</div>
                 </div>
                 <div style={{ background: '#0e182e', padding: '16px', borderRadius: '10px', borderLeft: '4px solid #3b82f6' }}>
                   <div style={{ fontSize: '10px', color: '#94a3b8' }}>CONFIDENTIAL DATA</div>
-                  <div style={{ fontSize: '22px', fontWeight: '800', color: 'white', marginTop: '6px' }}>{events.filter(e => e.data_class === 'CONFIDENTIAL').length} Files</div>
+                  <div style={{ fontSize: '22px', fontWeight: '800', color: 'white', marginTop: '6px' }}>{classifications.filter(c => c.data_class === 'CONFIDENTIAL').length || events.filter(e => e.data_class === 'CONFIDENTIAL').length} Items</div>
                   <div style={{ fontSize: '9px', color: '#60a5fa', marginTop: '4px' }}>Financial Reports, Customer DBs</div>
                 </div>
               </div>
@@ -1458,75 +1554,247 @@ function App() {
 
           {/* ================= VIEW 13: POLICIES ================= */}
           {activeView === 'Policies' && (
-            <div className="card panel">
-              <div className="panel-header">
-                <div>
-                  <div className="panel-title">Master Policy Engine Rules ({policies.length})</div>
-                  <div className="panel-subtitle">Served dynamically via GET /api/v1/policies/sync to Rust Agent for offline SQLite cache</div>
+            <div>
+              <div className="grid-2" style={{ marginBottom: '20px' }}>
+                <div className="card test-card">
+                  <div className="panel-title" style={{ marginBottom: '12px' }}>Create Priority Policy (policy_engine.*)</div>
+                  <div className="form-group">
+                    <label>Rule ID</label>
+                    <input className="form-control" placeholder="POL-CUSTOM-001" value={newPolRuleId} onChange={e => setNewPolRuleId(e.target.value)} />
+                  </div>
+                  <div className="form-group">
+                    <label>Policy Name</label>
+                    <input className="form-control" placeholder="Block Confidential USB Exports" value={newPolName} onChange={e => setNewPolName(e.target.value)} />
+                  </div>
+                  <div className="grid-2">
+                    <div className="form-group">
+                      <label>Channel</label>
+                      <select className="form-control" value={newPolChannel} onChange={e => setNewPolChannel(e.target.value)}>
+                        <option value="*">All Channels (*)</option>
+                        <option value="USB">USB</option>
+                        <option value="GenAI">GenAI</option>
+                        <option value="Email">Email</option>
+                        <option value="Cloud">Cloud</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="Discovery">Discovery</option>
+                        <option value="OCR">OCR</option>
+                      </select>
+                    </div>
+                    <div className="form-group">
+                      <label>Data Class</label>
+                      <select className="form-control" value={newPolDataClass} onChange={e => setNewPolDataClass(e.target.value)}>
+                        <option value="*">Any (*)</option>
+                        <option value="CRITICAL">CRITICAL</option>
+                        <option value="RESTRICTED">RESTRICTED</option>
+                        <option value="CONFIDENTIAL">CONFIDENTIAL</option>
+                        <option value="INTERNAL">INTERNAL</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="grid-2">
+                    <div className="form-group">
+                      <label>Action</label>
+                      <select className="form-control" value={newPolAction} onChange={e => setNewPolAction(e.target.value)}>
+                        <option value="BLOCK">BLOCK</option>
+                        <option value="REDACT">REDACT</option>
+                        <option value="QUARANTINE">QUARANTINE</option>
+                        <option value="STRIP_ATTACHMENTS">STRIP_ATTACHMENTS</option>
+                        <option value="WARN">WARN</option>
+                        <option value="MONITOR">MONITOR</option>
+                      </select>
+                    </div>
+                    <div className="form-group">
+                      <label>Priority (lower runs first)</label>
+                      <input type="number" className="form-control" value={newPolPriority} onChange={e => setNewPolPriority(e.target.value)} />
+                    </div>
+                  </div>
+                  <button className="btn btn-primary" onClick={handleCreatePolicy}>Create & Version Policy</button>
+                  {newPolStatus && <div style={{ fontSize: '10px', color: '#38bdf8', marginTop: '8px' }}>{newPolStatus}</div>}
+                </div>
+
+                <div className="card test-card">
+                  <div className="panel-title" style={{ marginBottom: '12px' }}>Active Policy Engine ({enginePolicies.length})</div>
+                  <div className="table-responsive" style={{ maxHeight: '280px', overflowY: 'auto' }}>
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>Pri</th>
+                          <th>Rule ID</th>
+                          <th>Name</th>
+                          <th>Channel</th>
+                          <th>Class</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {enginePolicies.map((ep, i) => (
+                          <tr key={i}>
+                            <td>{ep.priority}</td>
+                            <td style={{ fontWeight: '700', color: '#38bdf8' }}>{ep.rule_id}</td>
+                            <td style={{ color: 'white' }}>{ep.name}</td>
+                            <td>{ep.channel}</td>
+                            <td><span className="tag tag-compliance">{ep.data_class}</span></td>
+                            <td><span className={`action-badge action-${ep.action}`}>{ep.action}</span></td>
+                          </tr>
+                        ))}
+                        {enginePolicies.length === 0 && (
+                          <tr><td colSpan={6} style={{ textAlign: 'center', color: '#64748b' }}>No policy_engine policies loaded yet.</td></tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
-              <div className="table-responsive">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Rule ID</th>
-                      <th>Rule Name</th>
-                      <th>Pattern Regex</th>
-                      <th>Data Class</th>
-                      <th>Framework Mappings</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {policies.map((p, i) => (
-                      <tr key={i}>
-                        <td style={{ fontWeight: '700', color: '#38bdf8' }}>{p.rule_id}</td>
-                        <td style={{ color: 'white' }}>{p.name}</td>
-                        <td style={{ fontFamily: 'monospace', fontSize: '10px', color: '#94a3b8' }}>{p.pattern}</td>
-                        <td><span className="tag tag-compliance">{p.data_class}</span></td>
-                        <td>
-                          {p.frameworks?.map((fw, fi) => (
-                            <span key={fi} className="tag">{fw}</span>
-                          ))}
-                        </td>
-                        <td><span className="action-badge action-BLOCK">{p.action}</span></td>
+
+              <div className="card panel" style={{ marginBottom: '20px' }}>
+                <div className="panel-header">
+                  <div>
+                    <div className="panel-title">Live Policy Decision Audit Log ({policyAuditLogs.length})</div>
+                    <div className="panel-subtitle">Append-only real-time evaluations from Endpoint, GenAI, Email, Cloud, Mobile, Discovery & OCR</div>
+                  </div>
+                </div>
+                <div className="table-responsive" style={{ maxHeight: '220px', overflowY: 'auto' }}>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Timestamp</th>
+                        <th>Actor</th>
+                        <th>Channel</th>
+                        <th>Rule ID</th>
+                        <th>Outcome</th>
+                        <th>Explanation</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {policyAuditLogs.map((log, i) => (
+                        <tr key={i}>
+                          <td>{new Date(log.event_timestamp).toLocaleString()}</td>
+                          <td>{log.actor || 'N/A'}</td>
+                          <td>{log.channel || 'N/A'}</td>
+                          <td style={{ color: '#38bdf8' }}>{log.rule_id || 'DEFAULT'}</td>
+                          <td><span className={`action-badge action-${log.outcome === 'EXEMPTED' ? 'ALLOW' : log.outcome}`}>{log.outcome}</span></td>
+                          <td style={{ fontSize: '10px', color: '#94a3b8' }}>{log.explanation}</td>
+                        </tr>
+                      ))}
+                      {policyAuditLogs.length === 0 && (
+                        <tr><td colSpan={6} style={{ textAlign: 'center', color: '#64748b' }}>No policy evaluations recorded yet. Trigger an event or scan to generate live decisions.</td></tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="card panel">
+                <div className="panel-header">
+                  <div>
+                    <div className="panel-title">Master Detection Rulebook ({policies.length})</div>
+                    <div className="panel-subtitle">
+                      Source: <strong>{policySource || 'loading'}</strong> | Version: <strong>{policyVersion || 'N/A'}</strong> | Served via GET /api/v1/policies/sync
+                    </div>
+                  </div>
+                </div>
+                <div className="table-responsive">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Rule ID</th>
+                        <th>Rule Name</th>
+                        <th>Pattern Regex</th>
+                        <th>Data Class</th>
+                        <th>License / Source</th>
+                        <th>Frameworks</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {policies.map((p, i) => (
+                        <tr key={i}>
+                          <td style={{ fontWeight: '700', color: '#38bdf8' }}>{p.rule_id}</td>
+                          <td style={{ color: 'white' }}>{p.name}</td>
+                          <td style={{ fontFamily: 'monospace', fontSize: '10px', color: '#94a3b8', maxWidth: '280px', wordBreak: 'break-all' }}>{p.regex_pattern || p.pattern}</td>
+                          <td><span className="tag tag-compliance">{p.data_class}</span></td>
+                          <td style={{ fontSize: '9px', color: '#94a3b8' }}>{p.license || 'MIT'}<br />{p.source || 'clean-room'}{p.validator ? ` | ${p.validator}` : ''}</td>
+                          <td>
+                            {p.frameworks?.map((fw, fi) => (
+                              <span key={fi} className="tag">{fw}</span>
+                            ))}
+                          </td>
+                          <td><span className={`action-badge action-${p.action || 'BLOCK'}`}>{p.action || 'BLOCK'}</span></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           )}
 
           {/* ================= VIEW 14: COMPLIANCE ================= */}
           {activeView === 'Compliance' && (
-            <div className="card panel">
-              <div className="panel-header">
-                <div>
-                  <div className="panel-title">Out-of-the-Box Regulatory Compliance Matrix</div>
-                  <div className="panel-subtitle">Pre-configured regulatory frameworks and rule counts</div>
+            <div>
+              <div className="card panel" style={{ marginBottom: '20px' }}>
+                <div className="panel-header">
+                  <div>
+                    <div className="panel-title">Live Regulatory Compliance Matrix ({complianceSummary.length} Frameworks / {complianceControls.length} Controls)</div>
+                    <div className="panel-subtitle">Real-time assessments, evidence counts, and MIT/clean-room mapped controls from /api/v1/compliance/summary</div>
+                  </div>
+                </div>
+                <div className="grid-3">
+                  {complianceSummary.map((c, i) => (
+                    <div key={i} style={{ background: '#0e182e', padding: '16px', borderRadius: '10px', border: '1px solid #1e2c4a' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span style={{ fontWeight: '800', color: 'white', fontSize: '14px' }}>{c.name}</span>
+                        <span className="action-badge action-ALLOW">{c.total_controls} Controls</span>
+                      </div>
+                      <div style={{ fontSize: '9px', color: '#38bdf8', marginTop: '4px' }}>Version {c.version || 'N/A'} | Evidence: {c.evidence_count}</div>
+                      <div style={{ fontSize: '10px', color: '#94a3b8', marginTop: '8px' }}>
+                        PASS: <strong style={{ color: '#4ade80' }}>{c.assessments?.PASS || 0}</strong> |{' '}
+                        PARTIAL: <strong style={{ color: '#fbbf24' }}>{c.assessments?.PARTIAL || 0}</strong> |{' '}
+                        FAIL: <strong style={{ color: '#f87171' }}>{c.assessments?.FAIL || 0}</strong> |{' '}
+                        PENDING: <strong>{c.assessments?.NOT_ASSESSED || 0}</strong>
+                      </div>
+                    </div>
+                  ))}
+                  {complianceSummary.length === 0 && (
+                    <div style={{ color: '#64748b', fontSize: '11px' }}>No compliance frameworks returned from backend yet.</div>
+                  )}
                 </div>
               </div>
-              <div className="grid-3">
-                {[
-                  { name: 'GDPR', region: 'Europe', desc: 'General Data Protection Regulation', rules: 12 },
-                  { name: 'DPDP', region: 'India', desc: 'Digital Personal Data Protection Act', rules: 8 },
-                  { name: 'HIPAA & HITECH', region: 'US Healthcare', desc: 'Health Insurance Portability Act', rules: 10 },
-                  { name: 'PCI-DSS', region: 'Global Financial', desc: 'Payment Card Industry Security Standard', rules: 6 },
-                  { name: 'SAMA & PDPL', region: 'Saudi Arabia', desc: 'Cybersecurity Regulatory Framework', rules: 7 },
-                  { name: 'CCPA', region: 'California US', desc: 'California Consumer Privacy Act', rules: 5 },
-                  { name: 'SOX & GLBA', region: 'US Financial', desc: 'Sarbanes-Oxley & Gramm-Leach-Bliley', rules: 9 },
-                  { name: 'ISO 27001 & SOC2', region: 'Global Enterprise', desc: 'Information Security Management', rules: 15 }
-                ].map((c, i) => (
-                  <div key={i} style={{ background: '#0e182e', padding: '16px', borderRadius: '10px', border: '1px solid #1e2c4a' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontWeight: '800', color: 'white', fontSize: '14px' }}>{c.name}</span>
-                      <span className="action-badge action-ALLOW">{c.rules} Rules</span>
-                    </div>
-                    <div style={{ fontSize: '9px', color: '#38bdf8', marginTop: '4px' }}>{c.region}</div>
-                    <div style={{ fontSize: '10px', color: '#94a3b8', marginTop: '6px' }}>{c.desc}</div>
+
+              <div className="card panel">
+                <div className="panel-header">
+                  <div>
+                    <div className="panel-title">Automated Compliance Audit History ({complianceHistory.length})</div>
+                    <div className="panel-subtitle">Linked automatically whenever DLP detections trigger policy_engine decisions</div>
                   </div>
-                ))}
+                </div>
+                <div className="table-responsive" style={{ maxHeight: '260px', overflowY: 'auto' }}>
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Timestamp</th>
+                        <th>Actor</th>
+                        <th>Action</th>
+                        <th>Target</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {complianceHistory.map((h, i) => (
+                        <tr key={i}>
+                          <td>{new Date(h.timestamp).toLocaleString()}</td>
+                          <td>{h.actor}</td>
+                          <td><span className="tag tag-compliance">{h.action}</span></td>
+                          <td style={{ color: '#38bdf8' }}>{h.target_id || h.target_type}</td>
+                          <td style={{ fontSize: '10px', color: '#94a3b8' }}>{h.description}</td>
+                        </tr>
+                      ))}
+                      {complianceHistory.length === 0 && (
+                        <tr><td colSpan={5} style={{ textAlign: 'center', color: '#64748b' }}>No compliance audit history entries yet. Run any DLP scan to populate live evidence.</td></tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           )}
@@ -1600,16 +1868,16 @@ function App() {
                   <tbody>
                     {userRiskScores.map((u, i) => (
                       <tr key={i}>
-                        <td style={{ fontWeight: '700', color: 'white' }}>{u.user || u.hostname}</td>
-                        <td style={{ fontWeight: '800', fontSize: '14px', color: u.score > 50 ? '#f87171' : '#4ade80' }}>{u.score} / 100</td>
+                        <td style={{ fontWeight: '700', color: 'white' }}>{u.user_id || u.user || u.hostname}</td>
+                        <td style={{ fontWeight: '800', fontSize: '14px', color: (u.risk_score ?? u.score ?? 0) >= 50 ? '#f87171' : '#4ade80' }}>{u.risk_score ?? u.score ?? 0} / 100</td>
                         <td>
-                          <span className={`action-badge action-${u.score > 50 ? 'BLOCK' : 'ALLOW'}`}>
-                            {u.score > 50 ? 'HIGH RISK' : 'LOW RISK'}
+                          <span className={`action-badge action-${(u.risk_score ?? u.score ?? 0) >= 50 ? 'BLOCK' : 'ALLOW'}`}>
+                            {u.risk_level || ((u.risk_score ?? u.score ?? 0) >= 50 ? 'HIGH' : 'LOW')}
                           </span>
                         </td>
-                        <td>{u.violations || u.event_count || 1}</td>
-                        <td>{u.after_hours ? <span className="action-badge action-BLOCK">YES (3 AM)</span> : <span className="action-badge action-ALLOW">NO</span>}</td>
-                        <td>{u.chained ? <span className="action-badge action-STRIP_ATTACHMENTS">DETECTED</span> : <span className="action-badge action-ALLOW">NONE</span>}</td>
+                        <td>{u.total_incidents ?? u.violations ?? u.event_count ?? 0}</td>
+                        <td>{(u.after_hours_events ?? 0) > 0 ? <span className="action-badge action-BLOCK">YES ({u.after_hours_events})</span> : <span className="action-badge action-ALLOW">NO</span>}</td>
+                        <td>{u.chaining_detected ? <span className="action-badge action-STRIP_ATTACHMENTS">DETECTED</span> : <span className="action-badge action-ALLOW">NONE</span>}</td>
                       </tr>
                     ))}
                     {userRiskScores.length === 0 && (
@@ -1632,10 +1900,14 @@ function App() {
               </div>
               <div className="grid-2">
                 <div style={{ background: '#0e182e', padding: '16px', borderRadius: '10px' }}>
-                  <div style={{ fontWeight: '700', marginBottom: '10px' }}>Vector Vulnerability Breakdown</div>
-                  <div style={{ fontSize: '11px', color: '#94a3b8' }}>• Endpoint File Transfers to USB: <strong>High</strong></div>
-                  <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '6px' }}>• GenAI LLM Data Leakage: <strong>Medium</strong></div>
-                  <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '6px' }}>• Cloud SaaS Public Link Expositions: <strong>Low</strong></div>
+                  <div style={{ fontWeight: '700', marginBottom: '10px' }}>Live Vector Vulnerability Breakdown</div>
+                  {channelRiskBreakdown.length > 0 ? channelRiskBreakdown.map((item, i) => (
+                    <div key={i} style={{ fontSize: '11px', color: '#94a3b8', marginTop: '6px' }}>
+                      • {item.channel}: <strong>{item.high_crit} High/Crit</strong> / {item.total} total events
+                    </div>
+                  )) : (
+                    <div style={{ fontSize: '11px', color: '#64748b' }}>No live events yet to compute channel risk vectors.</div>
+                  )}
                 </div>
                 <div style={{ background: '#0e182e', padding: '16px', borderRadius: '10px' }}>
                   <div style={{ fontWeight: '700', marginBottom: '10px' }}>Channel Threat Distribution</div>
@@ -1657,21 +1929,18 @@ function App() {
                 </div>
               </div>
               <div className="grid-3">
-                <div style={{ background: '#0e182e', padding: '16px', borderRadius: '10px', border: '1px solid #1e2c4a' }}>
-                  <div style={{ fontWeight: '700', color: 'white' }}>SIEM Log Exporter</div>
-                  <div style={{ fontSize: '10px', color: '#38bdf8', marginTop: '4px' }}>dlp_events.jsonl</div>
-                  <div style={{ fontSize: '9px', color: '#4ade80', marginTop: '8px' }}>● ACTIVE (JSONL File Stream)</div>
-                </div>
-                <div style={{ background: '#0e182e', padding: '16px', borderRadius: '10px', border: '1px solid #1e2c4a' }}>
-                  <div style={{ fontWeight: '700', color: 'white' }}>Google Workspace API</div>
-                  <div style={{ fontSize: '10px', color: '#38bdf8', marginTop: '4px' }}>Drive v3 Permissions API</div>
-                  <div style={{ fontSize: '9px', color: '#4ade80', marginTop: '8px' }}>● ACTIVE (Real-time Remediation)</div>
-                </div>
-                <div style={{ background: '#0e182e', padding: '16px', borderRadius: '10px', border: '1px solid #1e2c4a' }}>
-                  <div style={{ fontWeight: '700', color: 'white' }}>Rust Endpoint Agent</div>
-                  <div style={{ fontSize: '10px', color: '#38bdf8', marginTop: '4px' }}>Windows Native Service</div>
-                  <div style={{ fontSize: '9px', color: '#4ade80', marginTop: '8px' }}>● ACTIVE (SQLite Policy Cache)</div>
-                </div>
+                {integrations.map((intg, i) => (
+                  <div key={i} style={{ background: '#0e182e', padding: '16px', borderRadius: '10px', border: '1px solid #1e2c4a' }}>
+                    <div style={{ fontWeight: '700', color: 'white' }}>{intg.name}</div>
+                    <div style={{ fontSize: '10px', color: '#38bdf8', marginTop: '4px' }}>{intg.provider || intg.integration_type}{intg.endpoint_url ? ` · ${intg.endpoint_url}` : ''}</div>
+                    <div style={{ fontSize: '9px', color: intg.status === 'CONNECTED' ? '#4ade80' : '#f87171', marginTop: '8px' }}>
+                      ● {intg.status}
+                    </div>
+                  </div>
+                ))}
+                {integrations.length === 0 && (
+                  <div style={{ color: '#64748b', fontSize: '11px' }}>No integrations loaded from backend yet.</div>
+                )}
               </div>
             </div>
           )}
@@ -1688,7 +1957,7 @@ function App() {
                 <label>API Key (X-API-Key Header)</label>
                 <input className="form-control" value={apiKey} onChange={e => setApiKey(e.target.value)} />
               </div>
-              <button className="btn btn-primary" onClick={fetchData}>
+              <button className="btn btn-primary" onClick={handleSaveSettings}>
                 <RefreshCw size={14} /> Test & Save Connection
               </button>
             </div>

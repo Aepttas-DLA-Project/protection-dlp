@@ -8,6 +8,7 @@ from app.api.events import EVENT_STORE, verify_api_key
 from app.models.event import EndpointEvent, EventType, Severity, DataClass
 from app.engines.detector import engine
 from app.db.persistence import safe_save_endpoint_event, safe_save_discovery_scan
+from app.services.dlp_pipeline import process_detection_event
 
 router = APIRouter(prefix="/discovery", tags=["Data Discovery & OCR"])
 
@@ -69,6 +70,14 @@ async def evaluate_file(request: DiscoveryScanRequest, api_key: str = Security(v
             }
         )
         EVENT_STORE.appendleft(event)
+        dc_val = findings[0].get("data_class", "CONFIDENTIAL")
+        process_detection_event(
+            principal=request.host_id,
+            channel="Discovery",
+            data_class=dc_val.value if hasattr(dc_val, "value") else str(dc_val),
+            destination=request.file_path,
+            findings=findings,
+        )
         ep_id = safe_save_endpoint_event(event)
         safe_save_discovery_scan(
             host_id=request.host_id,
@@ -98,6 +107,16 @@ async def ingest_discovery_events(events: List[EndpointEvent], api_key: str = Se
         EVENT_STORE.appendleft(event)
         ep_id = safe_save_endpoint_event(event)
         meta = event.metadata or {}
+        evt_findings = meta.get("findings") or []
+        if evt_findings:
+            dc_val = evt_findings[0].get("data_class", "CONFIDENTIAL")
+            process_detection_event(
+                principal=event.hostname,
+                channel="Discovery",
+                data_class=dc_val.value if hasattr(dc_val, "value") else str(dc_val),
+                destination=event.file_path or event.source_path or "unknown",
+                findings=evt_findings,
+            )
         safe_save_discovery_scan(
             host_id=event.hostname,
             scan_target=meta.get("scan_target"),

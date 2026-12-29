@@ -31,6 +31,8 @@ pub enum EventType {
     SensitivePrintBlocked,
     #[serde(rename = "SCREENSHOT_BLOCKED")]
     ScreenshotBlocked,
+    #[serde(rename = "PUBLIC_SHARE_REVOKED")]
+    PublicShareRevoked,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -41,6 +43,8 @@ pub enum Severity {
     Low,
     #[serde(rename = "MEDIUM")]
     Medium,
+    #[serde(rename = "WARNING")]
+    Warning,
     #[serde(rename = "HIGH")]
     High,
     #[serde(rename = "CRITICAL")]
@@ -57,6 +61,14 @@ pub enum Action {
     Alert,
     #[serde(rename = "REDACT")]
     Redact,
+    #[serde(rename = "JIT_ALLOW")]
+    JitAllow,
+    #[serde(rename = "QUARANTINE")]
+    Quarantine,
+    #[serde(rename = "STRIP_ATTACHMENTS")]
+    StripAttachments,
+    #[serde(rename = "CLASSIFY")]
+    Classify,
 }
 
 /// A structured security event that will be sent to the backend.
@@ -92,7 +104,7 @@ pub struct EndpointEvent {
     // File Activity Info
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_path: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "Option::is_none", alias = "dest_path")]
     pub destination_path: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub file_name: Option<String>,

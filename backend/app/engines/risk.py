@@ -110,7 +110,9 @@ class RiskEngine:
                 "risk_level": level,
                 "total_incidents": data["incident_count"],
                 "active_modules": list(data["modules_triggered"]),
-                "critical_violations": data["critical_events"]
+                "critical_violations": data["critical_events"],
+                "after_hours_events": data["after_hours_events"],
+                "chaining_detected": data["chaining_detected"],
             })
             
         # Sort by riskiest users first

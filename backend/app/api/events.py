@@ -7,6 +7,7 @@ from fastapi.security import APIKeyHeader
 from app.models.event import EndpointEvent, Severity
 from app.services.intelligence_bridge import forward_events
 from app.db.persistence import safe_save_endpoint_event
+from app.services.dlp_pipeline import process_detection_event
 
 router = APIRouter()
 
@@ -43,6 +44,30 @@ async def ingest_events(events: List[EndpointEvent], api_key: str = Security(ver
         # Real Persistence for SIEM + Neon Postgres
         logger.info(event.json())
         safe_save_endpoint_event(event)
+
+        # Feed endpoint agent detections into unified policy & compliance pipeline
+        meta = event.metadata or {}
+        evt_findings = meta.get("findings") or []
+        if not evt_findings and event.rule_id:
+            from app.engines.detector import engine as _det_engine
+            for d_name, d_data in _det_engine.detectors.items():
+                if d_data["rule_id"] == event.rule_id:
+                    evt_findings = [{
+                        "detector": d_name,
+                        "rule_id": event.rule_id,
+                        "frameworks_violated": d_data["frameworks"],
+                        "data_class": d_data["data_class"].value,
+                        "match_count": 1,
+                    }]
+                    break
+        if evt_findings or event.event_type.value in ("FILE_TRANSFER_TO_USB", "SENSITIVE_PRINT_BLOCKED", "SCREENSHOT_BLOCKED"):
+            process_detection_event(
+                principal=meta.get("username") or event.hostname,
+                channel=event.channel or ("USB" if "USB" in event.event_type.value else "Endpoint"),
+                data_class=event.data_class.value if event.data_class else ("RESTRICTED" if event.severity in (Severity.HIGH, Severity.CRITICAL) else "INTERNAL"),
+                destination=event.destination or event.dest_path or event.drive_letter or "",
+                findings=evt_findings,
+            )
         
         process = event.process_name or "UnknownProcess"
         print(f"[{event.severity.value}] {event.event_type.value} - {event.file_name or event.drive_letter or 'N/A'} (by {process})")

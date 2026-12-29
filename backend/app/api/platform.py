@@ -5,7 +5,8 @@ from pydantic import BaseModel
 
 from app.api.events import verify_api_key
 from app.db.persistence import safe_log_audit
-from app.db.pool import execute, query_all, query_one, to_json
+from app.db.pool import db_enabled, execute, query_all, query_one, to_json
+from app.engines.compliance_bridge import get_compliance_bridge, get_compliance_repository
 
 router = APIRouter(tags=["Platform CRUD"])
 
@@ -30,6 +31,8 @@ class AgentUpsert(BaseModel):
 
 @router.get("/agents")
 def list_agents(_: str = Security(verify_api_key)):
+    if not db_enabled():
+        return []
     return query_all("SELECT * FROM public.endpoint_agents ORDER BY last_heartbeat_at DESC NULLS LAST")
 
 
@@ -232,6 +235,8 @@ class ClassificationBody(BaseModel):
 
 @router.get("/classifications")
 def list_classifications(_: str = Security(verify_api_key)):
+    if not db_enabled():
+        return []
     return query_all("SELECT * FROM public.data_classifications ORDER BY classified_at DESC")
 
 
@@ -402,18 +407,18 @@ class FrameworkBody(BaseModel):
 
 @router.get("/compliance/frameworks")
 def list_frameworks(_: str = Security(verify_api_key)):
-    return query_all("SELECT * FROM public.compliance_frameworks ORDER BY framework_id ASC")
+    return get_compliance_repository().list_frameworks()
 
 
 @router.post("/compliance/frameworks", status_code=201)
 def create_framework(payload: FrameworkBody, _: str = Security(verify_api_key)):
-    return query_one(
-        """
-        INSERT INTO public.compliance_frameworks (name, version, description, status)
-        VALUES (%s,%s,%s,%s) RETURNING *
-        """,
-        (payload.name, payload.version, payload.description, payload.status.upper()),
+    row, _ = get_compliance_repository().upsert_framework(
+        name=payload.name,
+        version=payload.version,
+        description=payload.description,
+        status=payload.status.upper(),
     )
+    return row
 
 
 @router.put("/compliance/frameworks/{framework_id}")
@@ -447,22 +452,21 @@ class ControlBody(BaseModel):
 
 
 @router.get("/compliance/controls")
-def list_controls(_: str = Security(verify_api_key)):
-    return query_all("SELECT * FROM public.compliance_controls ORDER BY control_id ASC")
+def list_controls(framework_id: Optional[int] = Query(None), _: str = Security(verify_api_key)):
+    return get_compliance_repository().list_controls(framework_id=framework_id)
 
 
 @router.post("/compliance/controls", status_code=201)
 def create_control(payload: ControlBody, _: str = Security(verify_api_key)):
-    return query_one(
-        """
-        INSERT INTO public.compliance_controls (framework_id, policy_id, control_code, control_name, description, severity)
-        VALUES (%s,%s,%s,%s,%s,%s) RETURNING *
-        """,
-        (
-            payload.framework_id, payload.policy_id, payload.control_code,
-            payload.control_name, payload.description, payload.severity.upper(),
-        ),
+    row, _ = get_compliance_repository().upsert_control(
+        framework_id=payload.framework_id,
+        policy_id=payload.policy_id,
+        control_code=payload.control_code,
+        control_name=payload.control_name,
+        description=payload.description,
+        severity=payload.severity.upper(),
     )
+    return row
 
 
 @router.put("/compliance/controls/{control_id}")
@@ -499,7 +503,7 @@ class AssessmentBody(BaseModel):
 
 @router.get("/compliance/assessments")
 def list_assessments(_: str = Security(verify_api_key)):
-    return query_all("SELECT * FROM public.compliance_assessments ORDER BY assessed_at DESC")
+    return get_compliance_repository().list_assessments()
 
 
 @router.post("/compliance/assessments", status_code=201)
@@ -544,7 +548,7 @@ class EvidenceBody(BaseModel):
 
 @router.get("/compliance/evidence")
 def list_evidence(_: str = Security(verify_api_key)):
-    return query_all("SELECT * FROM public.compliance_evidence ORDER BY collected_at DESC")
+    return get_compliance_repository().list_evidence()
 
 
 @router.post("/compliance/evidence", status_code=201)
@@ -565,6 +569,68 @@ def delete_evidence(evidence_id: int, _: str = Security(verify_api_key)):
     return {"status": "deleted", "evidence_id": evidence_id}
 
 
+class ComplianceRuleBody(BaseModel):
+    rule_id: str
+    name: str
+    framework: str
+    data_class: str = "CONFIDENTIAL"
+    regex_pattern: Optional[str] = None
+    description: Optional[str] = None
+    is_active: bool = True
+
+
+class ComplianceEvidenceIngestBody(BaseModel):
+    decision: dict[str, Any]
+    findings: list[dict[str, Any]]
+    actor: str = "policy_engine"
+
+
+@router.get("/compliance/rules")
+def list_compliance_rules(
+    framework: Optional[str] = Query(None),
+    _: str = Security(verify_api_key),
+):
+    return get_compliance_repository().list_compliance_rules(framework=framework)
+
+
+@router.post("/compliance/rules", status_code=201)
+def upsert_compliance_rule(payload: ComplianceRuleBody, _: str = Security(verify_api_key)):
+    return get_compliance_repository().upsert_compliance_rule(
+        rule_id=payload.rule_id,
+        name=payload.name,
+        framework=payload.framework,
+        data_class=payload.data_class,
+        regex_pattern=payload.regex_pattern,
+        description=payload.description,
+        is_active=payload.is_active,
+    )
+
+
+@router.get("/compliance/audit-history")
+def list_compliance_audit_history(
+    limit: int = Query(100, ge=1, le=500),
+    _: str = Security(verify_api_key),
+):
+    return get_compliance_repository().list_audit_history(limit=limit)
+
+
+@router.post("/compliance/evidence/ingest", status_code=201)
+def ingest_compliance_evidence(
+    payload: ComplianceEvidenceIngestBody,
+    _: str = Security(verify_api_key),
+):
+    return get_compliance_bridge().record_policy_event(
+        decision=payload.decision,
+        findings=payload.findings,
+        actor=payload.actor,
+    )
+
+
+@router.get("/compliance/summary")
+def get_compliance_summary(_: str = Security(verify_api_key)):
+    return get_compliance_bridge().get_framework_summary()
+
+
 # =============================================================================
 # INTEGRATIONS, SETTINGS, AUDIT LOGS & NOTIFICATIONS CRUD
 # =============================================================================
@@ -580,6 +646,56 @@ class IntegrationBody(BaseModel):
 
 @router.get("/integrations")
 def list_integrations(_: str = Security(verify_api_key)):
+    if not db_enabled():
+        from app.engines.detector import engine as _det_engine
+        import os
+        return [
+            {
+                "id": 1,
+                "name": "FastAPI Backend & Policy Engine",
+                "integration_type": "CORE",
+                "provider": "AepttasShield",
+                "status": "CONNECTED",
+                "endpoint_url": "/api/v1/policy-engine",
+                "config": {"rules_loaded": len(_det_engine.detectors)},
+            },
+            {
+                "id": 2,
+                "name": "Neon Postgres Database",
+                "integration_type": "DATABASE",
+                "provider": "Neon",
+                "status": "DISCONNECTED",
+                "endpoint_url": None,
+                "config": {"mode": "in_memory_fallback", "reason": "DATABASE_URL not set"},
+            },
+            {
+                "id": 3,
+                "name": "SIEM File Logger",
+                "integration_type": "SIEM",
+                "provider": "Local JSONL",
+                "status": "CONNECTED",
+                "endpoint_url": "dlp_events.jsonl",
+                "config": {},
+            },
+            {
+                "id": 4,
+                "name": "Gemini AI Classifier / OCR",
+                "integration_type": "AI_LLM",
+                "provider": "Google Gemini",
+                "status": "CONNECTED" if _det_engine.gemini_configured else "DISCONNECTED",
+                "endpoint_url": None,
+                "config": {"configured": bool(_det_engine.gemini_configured)},
+            },
+            {
+                "id": 5,
+                "name": "Google Workspace CASB",
+                "integration_type": "CASB",
+                "provider": "Google Drive v3",
+                "status": "CONNECTED" if os.path.exists("credentials.json") else "DISCONNECTED",
+                "endpoint_url": "/api/v1/cloud/casb/webhook",
+                "config": {"credentials_present": os.path.exists("credentials.json")},
+            },
+        ]
     return query_all("SELECT * FROM public.integrations ORDER BY id ASC")
 
 
@@ -632,6 +748,8 @@ class SettingBody(BaseModel):
 
 @router.get("/settings")
 def list_settings(_: str = Security(verify_api_key)):
+    if not db_enabled():
+        return []
     return query_all("SELECT * FROM public.system_settings ORDER BY category, setting_key")
 
 

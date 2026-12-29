@@ -8,6 +8,7 @@ from app.api.events import EVENT_STORE, verify_api_key
 from app.models.event import EndpointEvent, EventType, Severity, DataClass
 from app.engines.detector import engine, GEMINI_AVAILABLE
 from app.db.persistence import safe_save_endpoint_event, safe_save_ocr_scan
+from app.services.dlp_pipeline import process_detection_event
 
 router = APIRouter(prefix="/ocr", tags=["OCR Processing"])
 
@@ -86,6 +87,14 @@ async def process_image(request: OcrProcessRequest, api_key: str = Security(veri
             }
         )
         EVENT_STORE.appendleft(event)
+        dc_val = primary_finding.get("data_class", DataClass.RESTRICTED)
+        process_detection_event(
+            principal=request.user_id,
+            channel="OCR",
+            data_class=dc_val.value if hasattr(dc_val, "value") else str(dc_val),
+            destination=request.image_name,
+            findings=findings,
+        )
         ep_id = safe_save_endpoint_event(event)
         safe_save_ocr_scan(
             user_identifier=request.user_id,
