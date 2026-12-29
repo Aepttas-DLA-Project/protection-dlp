@@ -1,0 +1,791 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+5 0 obj
+<< /Length 12209 >>
+stream
+q
+0.50 w
+0.060 0.150 0.290 rg
+0.00 704.00 612.00 88.00 re
+f
+Q
+q
+0.50 w
+0.110 0.550 0.850 rg
+0.00 704.00 612.00 4.00 re
+f
+Q
+BT /F2 17.00 Tf 1.000 1.000 1.000 rg 42.00 758.00 Td (AepttasShield Enterprise DLP) Tj ET
+BT /F1 10.00 Tf 0.820 0.900 0.980 rg 42.00 738.00 Td (Full-Stack Policy, Compliance & Trend Micro DLP Integration Report) Tj ET
+BT /F1 8.00 Tf 0.680 0.780 0.900 rg 42.00 720.00 Td (Prepared by: birunda0508 | Repo: Aepttas-DLA-Project/protection-dlp | Branch: feat/policy-compliance-integration | Dec 29, 2026) Tj ET
+BT /F2 11.50 Tf 0.060 0.200 0.390 rg 42.00 680.00 Td (1. Executive Summary & End-to-End Architecture Flow) Tj ET
+q
+0.50 w
+0.110 0.550 0.850 rg
+42.00 676.00 528.00 1.20 re
+f
+Q
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 42.00 663.00 Td (This report documents the complete real-time integration of the Policy & Compliance Engine, Trend Micro) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 42.00 651.20 Td (DLP-inspired evaluation logic, Rust endpoint agent contract fixes, Neon PostgreSQL schemas, and the) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 42.00 639.40 Td (React 19 frontend pulled from origin/main \(commit 9236d06\). All mock and demo dashboard placeholders) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 42.00 627.60 Td (were replaced with live API data across every module. All changes are committed on feature branch) Tj ET
+BT /F1 8.60 Tf 0.120 0.160 0.230 rg 42.00 615.80 Td (feat/policy-compliance-integration \(never directly on main\).) Tj ET
+q
+0.60 w
+0.950 0.970 0.990 rg
+0.790 0.840 0.900 RG
+42.00 489.00 528.00 116.00 re
+B
+Q
+BT /F3 7.40 Tf 0.100 0.160 0.240 rg 50.00 593.00 Td (React 19 Frontend \(frontend/src/App.jsx - zero mock data, 4s live polling\)) Tj ET
+BT /F3 7.40 Tf 0.100 0.160 0.240 rg 50.00 582.60 Td (   |-- Policies / Policy Engine CRUD / Decision Audit Log / Compliance Matrix / UEBA / Agents) Tj ET
+BT /F3 7.40 Tf 0.100 0.160 0.240 rg 50.00 572.20 Td (   v  \(X-API-Key + localStorage-persisted API settings\)) Tj ET
+BT /F3 7.40 Tf 0.100 0.160 0.240 rg 50.00 561.80 Td (FastAPI Backend \(:8000\) - Unified Real-Time Pipeline \(services/dlp_pipeline.py\)) Tj ET
+BT /F3 7.40 Tf 0.100 0.160 0.240 rg 50.00 551.40 Td (   |-- Modules: Events, GenAI, Email, Cloud/CASB, Mobile, Discovery, OCR, EDM, UEBA) Tj ET
+BT /F3 7.40 Tf 0.100 0.160 0.240 rg 50.00 541.00 Td (   |-- DetectionEngine \(Trend Micro model: EDM -> 213 RE2 + keywords + proximity + threshold + Luhn/IBAN\)) Tj ET
+BT /F3 7.40 Tf 0.100 0.160 0.240 rg 50.00 530.60 Td (   |-- PolicyEvaluator \(policy_engine.*: priority first-match, AND/OR/EXCEPT templates, expiry, audit\)) Tj ET
+BT /F3 7.40 Tf 0.100 0.160 0.240 rg 50.00 520.20 Td (   |-- ComplianceEvidenceBridge \(auto-links findings -> assessments, evidence, audit_history\)) Tj ET
+BT /F3 7.40 Tf 0.100 0.160 0.240 rg 50.00 509.80 Td (   +--> Neon Postgres \(44 tables\) + SQL seed 04 | Offline InMemory fallback \(real catalog only\)) Tj ET
+BT /F3 7.40 Tf 0.100 0.160 0.240 rg 50.00 499.40 Td (Rust Endpoint Agent \(agent/src/\) <-> GET /api/v1/policies/sync \(regex_pattern + keywords + thresholds\)) Tj ET
+BT /F2 11.50 Tf 0.060 0.200 0.390 rg 42.00 473.00 Td (2. Trend Micro DLP Architecture Integration) Tj ET
+q
+0.50 w
+0.110 0.550 0.850 rg
+42.00 469.00 528.00 1.20 re
+f
+Q
+q
+0.50 w
+0.080 0.220 0.400 rg
+42.00 442.90 528.00 17.10 re
+f
+Q
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 46.00 450.90 Td (Trend Micro Component) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 170.00 450.90 Td (AepttasShield Implementation) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 442.00 450.90 Td (Location) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 417.70 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 434.80 Td (Data Identifiers) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 170.00 434.80 Td (213 unique RE2/Rust-compatible patterns + EDM SHA-256) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 170.00 424.70 Td (+ Luhn/IBAN checks) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 442.00 434.80 Td (detector.py,) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 442.00 424.70 Td (compliance_rules.json) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 392.50 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 409.60 Td (Proximity Analysis) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 170.00 409.60 Td (Keyword context checked within configurable character) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 170.00 399.50 Td (window around match) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 442.00 409.60 Td (detector.py) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 442.00 399.50 Td (\(proximity_window\)) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 367.30 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 384.40 Td (Thresholds & Drip DLP) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 170.00 384.40 Td (Per-rule min_match_count + 15-min rolling per-) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 170.00 374.30 Td (principal cumulative tracker) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 442.00 384.40 Td (detector.py,) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 442.00 374.30 Td (dlp_pipeline.py) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 342.10 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 359.20 Td (Logical Templates) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 170.00 359.20 Td (AND \(all_of\) / OR \(any_of\) / EXCEPT \(none_of\) + total) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 170.00 349.10 Td (match threshold) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 442.00 359.20 Td (policy_engine.py,) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 442.00 349.10 Td (/evaluate-template) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 316.90 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 334.00 Td (First-Match Priority) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 170.00 334.00 Td (MONITOR logs & continues; BLOCK/REDACT/QUARANTINE/WARN) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 170.00 323.90 Td (halts evaluation) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 442.00 334.00 Td (policy_engine.py) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 442.00 323.90 Td (\(PolicyEvaluator\)) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 291.70 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 308.80 Td (Scoped Exceptions) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 170.00 308.80 Td (Principal exceptions respecting expires_at with) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 170.00 298.70 Td (EXEMPTED audit trail) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 442.00 308.80 Td (policy_engine.py) Tj ET
+BT /F2 11.50 Tf 0.060 0.200 0.390 rg 42.00 273.70 Td (3. Exact Verified Inventory \(Audit -> Phase 1 -> Phase 2 -> Phase 3 -> Integrated\)) Tj ET
+q
+0.50 w
+0.110 0.550 0.850 rg
+42.00 269.70 528.00 1.20 re
+f
+Q
+q
+0.50 w
+0.080 0.220 0.400 rg
+42.00 243.60 528.00 17.10 re
+f
+Q
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 46.00 251.60 Td (Inventory Metric) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 234.00 251.60 Td (Initial Audit) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 310.00 251.60 Td (Phase 1) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 378.00 251.60 Td (Phase 2) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 464.00 251.60 Td (Phase 3 / Final) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 228.50 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 235.50 Td (Total DLP detection rules) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 234.00 235.50 Td (154) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 310.00 235.50 Td (135) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 378.00 235.50 Td (213) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 464.00 235.50 Td (213 \(MIT/Apache-2.0\)) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 203.30 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 220.40 Td (Unique rule names / IDs / regexes) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 234.00 220.40 Td (154 / 154 /) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 234.00 210.30 Td (135) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 310.00 220.40 Td (135 / 135 /) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 310.00 210.30 Td (135) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 378.00 220.40 Td (213 / 213 / 213) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 464.00 220.40 Td (213 / 213 / 213) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 188.20 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 195.20 Td (Rust-incompatible rules \(lookaround\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 234.00 195.20 Td (1 \(SEC-133\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 310.00 195.20 Td (0) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 378.00 195.20 Td (0) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 464.00 195.20 Td (0) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 173.10 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 180.10 Td (Benign corpus false positives) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 234.00 180.10 Td (24 rules) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 310.00 180.10 Td (0) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 378.00 180.10 Td (0) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 464.00 180.10 Td (0) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 158.00 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 165.00 Td (Rules with keyword pre-filter) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 234.00 165.00 Td (0) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 310.00 165.00 Td (6) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 378.00 165.00 Td (81) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 464.00 165.00 Td (81) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 142.90 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 149.90 Td (Rules with checksum validators) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 234.00 149.90 Td (0) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 310.00 149.90 Td (0) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 378.00 149.90 Td (2 \(luhn, iban\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 464.00 149.90 Td (2 \(luhn, iban\)) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 117.70 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 134.80 Td (policy_engine.* baseline & API) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 234.00 134.80 Td (Unwired \(0\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 310.00 134.80 Td (Unwired \(0\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 378.00 134.80 Td (14 endpoints) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 464.00 134.80 Td (15 endpoints + 6) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 464.00 124.70 Td (rules) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 102.60 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 109.60 Td (compliance_frameworks seeded) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 234.00 109.60 Td (4 \(SQL only\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 310.00 109.60 Td (4 \(SQL only\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 378.00 109.60 Td (4 \(SQL only\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 464.00 109.60 Td (7 \(JSON + SQL + API\)) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 87.50 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 94.50 Td (compliance_controls seeded) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 234.00 94.50 Td (0) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 310.00 94.50 Td (0) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 378.00 94.50 Td (0) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 464.00 94.50 Td (60 \(100% rule map\)) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 62.30 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 79.40 Td (Frontend mock/demo blocks removed) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 234.00 79.40 Td (N/A) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 310.00 79.40 Td (N/A) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 378.00 79.40 Td (N/A) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 464.00 79.40 Td (ALL removed \(live) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 464.00 69.30 Td (APIs\)) Tj ET
+q 0.80 0.84 0.90 RG 0.5 w
+42 34 m 570 34 l S Q
+BT /F1 7.5 Tf 0.39 0.45 0.55 rg 42 23 Td (MIT / Clean-Room Compliance Architecture | Generated Offline) Tj ET
+BT /F1 7.5 Tf 0.39 0.45 0.55 rg 512 23 Td (Page 1 of 3) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 13442 >>
+stream
+BT /F2 8.60 Tf 0.120 0.160 0.230 rg 42.00 736.00 Td (Seeded Compliance Frameworks & Exact Control Counts \(Phase 3\):) Tj ET
+q
+0.50 w
+0.080 0.220 0.400 rg
+42.00 708.10 528.00 17.10 re
+f
+Q
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 46.00 716.10 Td (Framework) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 118.00 716.10 Td (Version) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 184.00 716.10 Td (Controls) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 230.00 716.10 Td (Source / Attribution) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 356.00 716.10 Td (License) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 412.00 716.10 Td (Content Scope) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 693.00 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 700.00 Td (DPDP Act) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 118.00 700.00 Td (2023) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 184.00 700.00 Td (8) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 230.00 700.00 Td (public-statute-metadata) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 356.00 700.00 Td (MIT) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 412.00 700.00 Td (Public statute mapping) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 677.90 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 684.90 Td (GDPR) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 118.00 684.90 Td (2018) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 184.00 684.90 Td (9) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 230.00 684.90 Td (public-statute-metadata) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 356.00 684.90 Td (MIT) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 412.00 684.90 Td (Public EU law mapping) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 662.80 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 669.80 Td (HIPAA) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 118.00 669.80 Td (1996) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 184.00 669.80 Td (8) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 230.00 669.80 Td (public-domain-metadata) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 356.00 669.80 Td (MIT) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 412.00 669.80 Td (US federal public domain) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 647.70 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 654.70 Td (PCI-DSS) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 118.00 654.70 Td (4.0) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 184.00 654.70 Td (8) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 230.00 654.70 Td (clean-room-id-mapping) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 356.00 654.70 Td (MIT) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 412.00 654.70 Td (IDs + paraphrased summary only) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 632.60 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 639.60 Td (NIST CSF) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 118.00 639.60 Td (2.0) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 184.00 639.60 Td (10) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 230.00 639.60 Td (public-domain-metadata) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 356.00 639.60 Td (MIT) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 412.00 639.60 Td (US federal public domain) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 617.50 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 624.50 Td (ISO 27001) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 118.00 624.50 Td (2022) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 184.00 624.50 Td (9) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 230.00 624.50 Td (clean-room-id-mapping) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 356.00 624.50 Td (MIT) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 412.00 624.50 Td (IDs + paraphrased summary only) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 602.40 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 609.40 Td (SOC 2) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 118.00 609.40 Td (2017/2022) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 184.00 609.40 Td (8) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 230.00 609.40 Td (clean-room-id-mapping) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 356.00 609.40 Td (MIT) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 412.00 609.40 Td (IDs + paraphrased summary only) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 577.20 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 594.30 Td (TOTAL) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 118.00 594.30 Td (7) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 118.00 584.20 Td (frameworks) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 184.00 594.30 Td (60) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 230.00 594.30 Td (17 statute / 18 PD / 25) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 230.00 584.20 Td (ID) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 356.00 594.30 Td (MIT) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 356.00 584.20 Td (\(60/60\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 412.00 594.30 Td (Zero verbatim copyright text) Tj ET
+BT /F2 11.50 Tf 0.060 0.200 0.390 rg 42.00 559.20 Td (4. Schema Compatibility & Rejected / Blocked Items Matrix) Tj ET
+q
+0.50 w
+0.110 0.550 0.850 rg
+42.00 555.20 528.00 1.20 re
+f
+Q
+q
+0.50 w
+0.080 0.220 0.400 rg
+42.00 529.10 528.00 17.10 re
+f
+Q
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 46.00 537.10 Td (Item / External Source) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 228.00 537.10 Td (Status) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 304.00 537.10 Td (Finding / Enforcement Action) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 503.90 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 521.00 Td (policies.py 'pattern' vs Rust) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 510.90 Td ('regex_pattern') Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 228.00 521.00 Td (FIXED \(Ph 1\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 521.00 Td (Backend emits regex_pattern; Rust accepts alias) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 510.90 Td ('pattern'.) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 478.70 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 495.80 Td (Rust EventType/Severity vs Python) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 485.70 Td (models) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 228.00 495.80 Td (FIXED \(Ph 1\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 495.80 Td (Added 3 EventTypes, WARNING severity, Action parity,) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 485.70 Td (dest_path alias.) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 453.50 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 470.60 Td (SEC-133 AWS Secret Key lookarounds) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 228.00 470.60 Td (FIXED \(Ph 1\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 470.60 Td (Replaced with RE2/Rust-compatible context-anchored) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 460.50 Td (pattern.) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 428.30 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 445.40 Td (20 duplicate PII_*_PASSPORT + broad) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 435.30 Td (rules) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 228.00 445.40 Td (FIXED \(Ph) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 228.00 435.30 Td (1-2\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 445.40 Td (Deduplicated to 1 passport rule; gated) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 435.30 Td (CVV/BasicAuth/SortCode/SWIFT/NPI/TFN/NHS/NID/CRN.) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 413.20 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 420.20 Td (trufflesecurity/trufflehog) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 228.00 420.20 Td (REJECTED) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 420.20 Td (AGPL-3.0 copyleft incompatible with MIT repository.) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 398.10 528.00 15.10 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 405.10 Td (intuitem/ciso-assistant-community) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 228.00 405.10 Td (REJECTED) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 405.10 Td (AGPL-3.0 copyleft incompatible with MIT repository.) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 372.90 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 390.00 Td (mazen160/secrets-patterns-db \(bulk\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 228.00 390.00 Td (BLOCKED) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 390.00 Td (Contains AGPL TruffleHog-derived patterns mixed with) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 379.90 Td (CC BY 4.0.) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 347.70 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 364.80 Td (Secure Controls Framework \(SCF\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 354.70 Td (prose) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 228.00 364.80 Td (REJECTED) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 364.80 Td (CC BY-ND 4.0 forbids redistributing modified/adapted) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 354.70 Td (control text.) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 322.50 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 339.60 Td (kingfisher wordfreq component) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 228.00 339.60 Td (REJECTED) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 339.60 Td (CC-BY-SA-4.0; excluded \(only clean RE2 pattern style) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 329.50 Td (used\).) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 297.30 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 314.40 Td (ISO 27001 / PCI-DSS / SOC 2 / CIS) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 304.30 Td (verbatim) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 228.00 314.40 Td (REJECTED) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 314.40 Td (Proprietary prose excluded; clean-room IDs + short) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 304.00 304.30 Td (paraphrases only.) Tj ET
+BT /F2 11.50 Tf 0.060 0.200 0.390 rg 42.00 279.30 Td (5. Licensing & Attribution Compliance Matrix) Tj ET
+q
+0.50 w
+0.110 0.550 0.850 rg
+42.00 275.30 528.00 1.20 re
+f
+Q
+q
+0.50 w
+0.080 0.220 0.400 rg
+42.00 249.20 528.00 17.10 re
+f
+Q
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 46.00 257.20 Td (Asset) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 198.00 257.20 Td (Count) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 262.00 257.20 Td (License Breakdown) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 374.00 257.20 Td (Attribution / Source Breakdown) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 203.80 528.00 45.40 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 241.10 Td (compliance_rules.json) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 198.00 241.10 Td (213) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 262.00 241.10 Td (MIT: 212 |) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 262.00 231.00 Td (Apache-2.0: 1) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 374.00 241.10 Td (aepttasshield-clean-room: 161,) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 374.00 231.00 Td (gitleaks-compatible: 28, vendor-prefix:) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 374.00 220.90 Td (11, context: 7, uri: 5, kingfisher-) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 374.00 210.80 Td (style: 1) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 178.60 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 195.70 Td (compliance_catalog.json) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 198.00 195.70 Td (7 fw / 60) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 198.00 185.60 Td (ctrl) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 262.00 195.70 Td (MIT: 60 / 60 \(100%\)) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 374.00 195.70 Td (public-statute: 17, public-domain: 18,) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 374.00 185.60 Td (clean-room-id-mapping: 25) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 153.40 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 170.50 Td (04_seed_compliance_controls.s) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 160.40 Td (ql) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 198.00 170.50 Td (7 fw / 60) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 198.00 160.40 Td (ctrl) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 262.00 170.50 Td (MIT: 100%) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 374.00 170.50 Td (Idempotent WHERE NOT EXISTS + ON) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 374.00 160.40 Td (CONFLICT DO NOTHING) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 128.20 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 145.30 Td (Disallowed licenses present) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 198.00 145.30 Td (0) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 262.00 145.30 Td (0 AGPL / 0 ND / 0 SA) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 374.00 145.30 Td (Verified automatically by Phase 2 &) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 374.00 135.20 Td (Phase 3 test suites) Tj ET
+q 0.80 0.84 0.90 RG 0.5 w
+42 756 m 570 756 l S Q
+BT /F2 7.5 Tf 0.39 0.45 0.55 rg 42 762 Td (AepttasShield Enterprise DLP - Audit & Implementation Report) Tj ET
+q 0.80 0.84 0.90 RG 0.5 w
+42 34 m 570 34 l S Q
+BT /F1 7.5 Tf 0.39 0.45 0.55 rg 42 23 Td (MIT / Clean-Room Compliance Architecture | Generated Offline) Tj ET
+BT /F1 7.5 Tf 0.39 0.45 0.55 rg 512 23 Td (Page 2 of 3) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 7135 >>
+stream
+BT /F2 11.50 Tf 0.060 0.200 0.390 rg 42.00 730.00 Td (6. Offline Verification Test Suite Results) Tj ET
+q
+0.50 w
+0.110 0.550 0.850 rg
+42.00 726.00 528.00 1.20 re
+f
+Q
+q
+0.50 w
+0.080 0.220 0.400 rg
+42.00 699.90 528.00 17.10 re
+f
+Q
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 46.00 707.90 Td (Test Suite) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 138.00 707.90 Td (Command) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 306.00 707.90 Td (Result) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 364.00 707.90 Td (Duration) Tj ET
+BT /F2 7.70 Tf 1.000 1.000 1.000 rg 410.00 707.90 Td (Checks Verified) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 664.60 528.00 35.30 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 691.80 Td (Phase 1 Contracts) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 138.00 691.80 Td (python) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 138.00 681.70 Td (backend/test_phase1_contracts.py) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 306.00 691.80 Td (6 / 6 PASS) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 364.00 691.80 Td (0.027s) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 691.80 Td (RE2 safety, DB-first + fallback) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 681.70 Td (sync, Rust/Python event parity,) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 671.60 Td (benign FP=0, true positives) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 619.20 528.00 45.40 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 656.50 Td (Phase 2 Policy) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 646.40 Td (Engine) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 138.00 656.50 Td (python backend/test_phase2_polic) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 138.00 646.40 Td (y_engine.py) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 306.00 656.50 Td (10 / 10) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 306.00 646.40 Td (PASS) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 364.00 656.50 Td (0.031s) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 656.50 Td (CRUD, version bump, 13) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 646.40 Td (condition ops, exception) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 636.30 Td (expiry, audit log, license) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 626.20 Td (allowlist, Luhn/IBAN) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 573.80 528.00 45.40 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 611.10 Td (Phase 3) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 601.00 Td (Compliance) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 138.00 611.10 Td (python backend/test_phase3_compl) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 138.00 601.00 Td (iance.py) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 306.00 611.10 Td (5 / 5 PASS) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 364.00 611.10 Td (0.017s) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 611.10 Td (Idempotent seed \(JSON+SQL\),) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 601.00 Td (license & 100% coverage,) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 590.90 Td (DLP->policy->evidence->audit) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 580.80 Td (E2E, platform routes) Tj ET
+q
+0.40 w
+0.960 0.980 1.000 rg
+0.840 0.880 0.920 RG
+42.00 528.40 528.00 45.40 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 565.70 Td (Full Integration) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 138.00 565.70 Td (python) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 138.00 555.60 Td (backend/test_full_integration.py) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 306.00 565.70 Td (5 / 5 PASS) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 364.00 565.70 Td (0.019s) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 565.70 Td (Trend Micro proximity/threshold) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 555.60 Td (/template/first-match, all 7) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 545.50 Td (modules->pipeline->evidence,) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 535.40 Td (UEBA/FE parity) Tj ET
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.840 0.880 0.920 RG
+42.00 503.20 528.00 25.20 re
+B
+Q
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 46.00 520.30 Td (COMBINED TOTAL) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 138.00 520.30 Td (All 4 test suites) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 306.00 520.30 Td (26 / 26) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 306.00 510.20 Td (PASS) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 364.00 520.30 Td (0.094s) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 520.30 Td (Zero live DB, zero mock data,) Tj ET
+BT /F1 7.70 Tf 0.120 0.160 0.230 rg 410.00 510.20 Td (zero hangs) Tj ET
+BT /F2 11.50 Tf 0.060 0.200 0.390 rg 42.00 485.20 Td (7. Remaining Blockers & Production Go-Live Checklist) Tj ET
+q
+0.50 w
+0.110 0.550 0.850 rg
+42.00 481.20 528.00 1.20 re
+f
+Q
+BT /F1 8.40 Tf 0.120 0.160 0.230 rg 48.00 468.20 Td (- Rust Toolchain Verification: cargo is not installed in this environment. Run cargo check, cargo) Tj ET
+BT /F1 8.40 Tf 0.120 0.160 0.230 rg 48.00 456.80 Td (  test, and rebuild bin/agent.exe on a Rust-enabled Windows host for agent/src/policy/mod.rs and) Tj ET
+BT /F1 8.40 Tf 0.120 0.160 0.230 rg 48.00 445.40 Td (  agent/src/events/models.rs.) Tj ET
+BT /F1 8.40 Tf 0.120 0.160 0.230 rg 48.00 432.50 Td (- Frontend Build Verification: node/npm are not installed in this sandbox. Run npm install && npm run) Tj ET
+BT /F1 8.40 Tf 0.120 0.160 0.230 rg 48.00 421.10 Td (  build inside frontend/ before deploying the React dashboard.) Tj ET
+BT /F1 8.40 Tf 0.120 0.160 0.230 rg 48.00 408.20 Td (- Live Neon Postgres Integration Test: Configure rotated DATABASE_URL in backend/.env, execute) Tj ET
+BT /F1 8.40 Tf 0.120 0.160 0.230 rg 48.00 396.80 Td (  database/04_seed_compliance_controls.sql after schemas 01-03, and smoke-test live Postgres) Tj ET
+BT /F1 8.40 Tf 0.120 0.160 0.230 rg 48.00 385.40 Td (  repositories.) Tj ET
+BT /F1 8.40 Tf 0.120 0.160 0.230 rg 48.00 372.50 Td (- Team Branch Alignment: origin/kavya contains separate Intelligence/Risk/UEBA frontend code and) Tj ET
+BT /F1 8.40 Tf 0.120 0.160 0.230 rg 48.00 361.10 Td (  origin/dhivya-incident-management contains a separate React incident management app. Coordinate PR) Tj ET
+BT /F1 8.40 Tf 0.120 0.160 0.230 rg 48.00 349.70 Td (  review before merging into main.) Tj ET
+BT /F1 8.40 Tf 0.120 0.160 0.230 rg 48.00 336.80 Td (- Strict Card Checksum & SDK Cleanup: Set STRICT_LUHN=true in production .env, install python-) Tj ET
+BT /F1 8.40 Tf 0.120 0.160 0.230 rg 48.00 325.40 Td (  multipart from backend/requirements.txt, and migrate google-generativeai to google-genai.) Tj ET
+BT /F1 7.60 Tf 0.120 0.160 0.230 rg 42.00 304.50 Td (Report prepared for birunda0508 | Generated by backend/generate_audit_report_pdf.py \(pure-Python PDF 1.4) Tj ET
+BT /F1 7.60 Tf 0.120 0.160 0.230 rg 42.00 293.70 Td (writer\).) Tj ET
+q 0.80 0.84 0.90 RG 0.5 w
+42 756 m 570 756 l S Q
+BT /F2 7.5 Tf 0.39 0.45 0.55 rg 42 762 Td (AepttasShield Enterprise DLP - Audit & Implementation Report) Tj ET
+q 0.80 0.84 0.90 RG 0.5 w
+42 34 m 570 34 l S Q
+BT /F1 7.5 Tf 0.39 0.45 0.55 rg 42 23 Td (MIT / Clean-Room Compliance Architecture | Generated Offline) Tj ET
+BT /F1 7.5 Tf 0.39 0.45 0.55 rg 512 23 Td (Page 3 of 3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000222 00000 n 
+0000000292 00000 n 
+0000012554 00000 n 
+0000012700 00000 n 
+0000026195 00000 n 
+0000026341 00000 n 
+0000033528 00000 n 
+0000033675 00000 n 
+trailer
+<< /Size 12 /Root 11 0 R >>
+startxref
+33725
+%%EOF

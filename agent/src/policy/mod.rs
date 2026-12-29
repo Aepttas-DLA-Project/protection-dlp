@@ -13,9 +13,22 @@ use crate::events::models::{EndpointEvent, EventType, Action, Severity};
 pub struct PolicyRule {
     pub rule_id: String,
     pub name: String,
+    #[serde(alias = "pattern")]
     pub regex_pattern: String,
     pub severity: String,
     pub action: String,
+    #[serde(default)]
+    pub keywords: Vec<String>,
+    #[serde(default)]
+    pub validator: Option<String>,
+    #[serde(default)]
+    pub proximity_window: Option<usize>,
+    #[serde(default = "default_min_match_count")]
+    pub min_match_count: usize,
+}
+
+fn default_min_match_count() -> usize {
+    1
 }
 
 #[derive(Debug, Deserialize)]
@@ -57,7 +70,10 @@ impl PolicyEngine {
         info!("Syncing Master Rulebook from backend...");
         let endpoint = format!("{}/api/v1/policies/sync", backend_url.trim_end_matches('/'));
         
-        let client = Client::builder().timeout(Duration::from_secs(5)).build().unwrap();
+        let client = Client::builder()
+            .timeout(Duration::from_secs(5))
+            .build()
+            .map_err(|e| AppError::ServiceError(format!("HTTP client init error: {}", e)))?;
         
         let response = client.get(&endpoint)
             .header("X-API-Key", api_key)
@@ -67,6 +83,11 @@ impl PolicyEngine {
             Ok(res) if res.status().is_success() => {
                 let sync_data: SyncResponse = res.json()
                     .map_err(|e| AppError::ServiceError(format!("JSON parse error: {}", e)))?;
+
+                if sync_data.rules.is_empty() {
+                    warn!("Policy sync returned 0 rules; retaining existing offline SQLite cache.");
+                    return Ok(());
+                }
                 
                 let mut conn = Connection::open(&self.db_path)
                     .map_err(|e| AppError::ServiceError(format!("SQLite open error: {}", e)))?;
@@ -74,22 +95,28 @@ impl PolicyEngine {
                 let tx = conn.transaction()
                     .map_err(|e| AppError::ServiceError(format!("SQLite tx error: {}", e)))?;
                 
-                // Clear old policies (for a simple sync)
+                // Replace cached policies atomically only when a non-empty rulebook is received
                 tx.execute("DELETE FROM policies", [])
                     .map_err(|e| AppError::ServiceError(format!("SQLite delete error: {}", e)))?;
                 
+                let mut inserted = 0usize;
                 for rule in &sync_data.rules {
+                    if Regex::new(&rule.regex_pattern).is_err() {
+                        warn!("Skipping invalid regex pattern for rule {}", rule.rule_id);
+                        continue;
+                    }
                     tx.execute(
                         "INSERT INTO policies (rule_id, name, regex_pattern, severity, action)
                          VALUES (?1, ?2, ?3, ?4, ?5)",
                         params![rule.rule_id, rule.name, rule.regex_pattern, rule.severity, rule.action],
                     ).map_err(|e| AppError::ServiceError(format!("SQLite insert error: {}", e)))?;
+                    inserted += 1;
                 }
                 
                 tx.commit()
                     .map_err(|e| AppError::ServiceError(format!("SQLite commit error: {}", e)))?;
                     
-                info!("Successfully synced and cached {} offline policies.", sync_data.rules.len());
+                info!("Successfully synced and cached {} offline policies.", inserted);
                 Ok(())
             },
             Ok(res) => {

@@ -8,6 +8,7 @@ from app.api.events import EVENT_STORE, verify_api_key
 from app.models.event import EndpointEvent, EventType, Severity, DataClass
 from app.engines.detector import engine
 from app.db.persistence import safe_save_endpoint_event, safe_save_genai_eval
+from app.services.dlp_pipeline import process_detection_event
 
 router = APIRouter(prefix="/genai", tags=["GenAI / LLM Guard"])
 
@@ -34,20 +35,31 @@ async def evaluate_prompt(request: PromptRequest, api_key: str = Security(verify
     scrubbed_text, findings = engine.redact_text(request.prompt_text)
     
     if findings:
-        # 2. Sensitive data found -> REDACT
+        # 2. Sensitive data found -> Run unified Policy + Compliance pipeline
         primary_finding = findings[0] if findings else {}
+        dc_val = primary_finding.get("data_class", DataClass.CONFIDENTIAL)
+        dc_str = dc_val.value if hasattr(dc_val, "value") else str(dc_val)
+        pipeline_out = process_detection_event(
+            principal=request.user_id,
+            channel="GenAI",
+            data_class=dc_str,
+            destination=request.destination_ai,
+            findings=findings,
+            extra_context={"application": request.application},
+        )
+        effective_action = "REDACT" if pipeline_out["decision"]["outcome"] != "EXEMPTED" else "ALLOW"
         
         # 3. Context Injection (LLM-003)
         injection_marker = "\n\n[System Note: Sensitive data within this prompt was redacted by AepttasShield Enterprise DLP before reaching the LLM.]"
-        final_prompt = scrubbed_text + injection_marker
+        final_prompt = scrubbed_text + injection_marker if effective_action == "REDACT" else request.prompt_text
         
         event = EndpointEvent(
             event_id=str(uuid.uuid4()),
             timestamp=datetime.now(timezone.utc).isoformat(),
             event_type=EventType.PROMPT_BLOCKED, # Using existing event type for SIEM
-            severity=Severity.HIGH,
+            severity=Severity.HIGH if effective_action == "REDACT" else Severity.INFO,
             hostname=request.user_id,
-            process_name="Browser",
+            process_name=request.application or "Browser",
             
             # SIEM Schema Fields
             rule_id=primary_finding.get("rule_id", "AI-001"),
@@ -55,17 +67,19 @@ async def evaluate_prompt(request: PromptRequest, api_key: str = Security(verify
             data_class=primary_finding.get("data_class", DataClass.CONFIDENTIAL),
             detector=primary_finding.get("detector", "REGEX_ENGINE"),
             destination=request.destination_ai,
-            action="REDACT",
+            action=effective_action,
             
             # Explainability
-            user_message=f"Prompt scrubbed by {primary_finding.get('rule_id', 'AI-001')}: Contains restricted data.",
+            user_message=f"Prompt {effective_action.lower()} by {pipeline_out['decision'].get('rule_id') or primary_finding.get('rule_id', 'AI-001')}: {pipeline_out['decision'].get('explanation')}",
             soc_evidence={
                 "prompt_preview": request.prompt_text[:50] + "...",
                 "scrubbed_preview": scrubbed_text[:50] + "...",
-                "findings": findings
+                "findings": findings,
+                "policy_decision": pipeline_out["decision"],
+                "compliance": pipeline_out["compliance"],
             },
             
-            metadata={"full_prompt_length": len(request.prompt_text)}
+            metadata={"full_prompt_length": len(request.prompt_text), "cumulative_matches_15m": pipeline_out["cumulative_matches_15m"]}
         )
         EVENT_STORE.appendleft(event)
         ep_id = safe_save_endpoint_event(event)
@@ -73,7 +87,7 @@ async def evaluate_prompt(request: PromptRequest, api_key: str = Security(verify
             user_identifier=request.user_id,
             application=request.application,
             destination_ai=request.destination_ai,
-            action="REDACT",
+            action=effective_action,
             reason=event.user_message,
             rule_id=event.rule_id,
             data_class=event.data_class.value if event.data_class else None,
@@ -84,10 +98,10 @@ async def evaluate_prompt(request: PromptRequest, api_key: str = Security(verify
             endpoint_event_id=ep_id,
         )
         
-        print(f"[\033[96mGenAI\033[0m] \033[93mREDACTED\033[0m sensitive prompt to {request.destination_ai}. Findings: {findings}")
+        print(f"[\033[96mGenAI\033[0m] \033[93m{effective_action}\033[0m sensitive prompt to {request.destination_ai}. Findings: {len(findings)}")
         
         return PromptResponse(
-            action="REDACT",
+            action=effective_action,
             reason=event.user_message,
             findings=findings,
             scrubbed_prompt=final_prompt

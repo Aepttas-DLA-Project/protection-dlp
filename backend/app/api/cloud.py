@@ -10,6 +10,7 @@ from app.models.event import EndpointEvent, EventType, Severity, DataClass
 from app.engines.detector import engine
 from app.config import config
 from app.db.persistence import safe_save_endpoint_event, safe_save_cloud_eval
+from app.services.dlp_pipeline import process_detection_event
 
 router = APIRouter(prefix="/cloud", tags=["Cloud / CASB"])
 
@@ -44,6 +45,15 @@ async def evaluate_upload(request: CloudUploadRequest, api_key: str = Security(v
     
     if findings:
         primary_finding = findings[0] if findings else {}
+        dc_val = primary_finding.get("data_class", DataClass.RESTRICTED)
+        pipeline_out = process_detection_event(
+            principal=request.user_id,
+            channel="Cloud",
+            data_class=dc_val.value if hasattr(dc_val, "value") else str(dc_val),
+            destination=request.destination_url,
+            findings=findings,
+            extra_context={"file_name": request.file_name},
+        )
         
         event = EndpointEvent(
             event_id=str(uuid.uuid4()),
@@ -65,7 +75,9 @@ async def evaluate_upload(request: CloudUploadRequest, api_key: str = Security(v
             user_message=f"Upload blocked by {primary_finding.get('rule_id', 'DLP-007')}: Unauthorized Cloud Share.",
             soc_evidence={
                 "file_name": request.file_name,
-                "findings": findings
+                "findings": findings,
+                "policy_decision": pipeline_out["decision"],
+                "compliance": pipeline_out["compliance"],
             },
             
             metadata={"destination": request.destination_url}
@@ -186,6 +198,30 @@ async def handle_saas_webhook(request: SaaSWebhookRequest, api_key: str = Securi
             metadata={"visibility": "private_restored"}
         )
         EVENT_STORE.appendleft(event)
+        ep_id = safe_save_endpoint_event(event)
+        safe_save_cloud_eval(
+            source_type="CASB_WEBHOOK",
+            user_identifier=request.owner_email,
+            provider=request.provider,
+            destination_url=f"{request.provider}/{request.file_id}",
+            file_id=request.file_id,
+            file_name=request.file_name,
+            visibility=request.visibility,
+            action="REVOKE_PUBLIC",
+            reason=event.user_message,
+            rule_id=event.rule_id,
+            data_class=event.data_class.value if event.data_class else None,
+            findings=findings,
+            endpoint_event_id=ep_id,
+        )
+        dc_val = primary_finding.get("data_class", DataClass.RESTRICTED)
+        process_detection_event(
+            principal=request.owner_email,
+            channel="Cloud",
+            data_class=dc_val.value if hasattr(dc_val, "value") else str(dc_val),
+            destination=f"{request.provider}/{request.file_id}",
+            findings=findings,
+        )
         
         print(f"[\033[96mCloud/CASB\033[0m] \033[91mAUTOMATED REMEDIATION\033[0m: Revoked public link for {request.file_name} on {request.provider}.")
         

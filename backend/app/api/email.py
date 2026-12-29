@@ -9,6 +9,7 @@ from app.models.event import EndpointEvent, EventType, Severity, DataClass
 from app.engines.detector import engine
 from app.config import config
 from app.db.persistence import safe_save_endpoint_event, safe_save_email_eval
+from app.services.dlp_pipeline import process_detection_event
 
 router = APIRouter(prefix="/email", tags=["Email DLP"])
 
@@ -74,6 +75,14 @@ async def evaluate_email(request: EmailEvaluationRequest, api_key: str = Securit
 
     # Rule 2: QUARANTINE (If body is sensitive)
     if body_findings:
+        dc_val = primary_finding.get("data_class", DataClass.RESTRICTED)
+        pipeline_out = process_detection_event(
+            principal=request.sender,
+            channel="Email",
+            data_class=dc_val.value if hasattr(dc_val, "value") else str(dc_val),
+            destination=",".join(external_recipients),
+            findings=body_findings,
+        )
         event = EndpointEvent(
             event_id=str(uuid.uuid4()),
             timestamp=datetime.now(timezone.utc).isoformat(),
@@ -93,7 +102,9 @@ async def evaluate_email(request: EmailEvaluationRequest, api_key: str = Securit
             soc_evidence={
                 "recipients": external_recipients,
                 "subject": request.subject,
-                "findings": body_findings
+                "findings": body_findings,
+                "policy_decision": pipeline_out["decision"],
+                "compliance": pipeline_out["compliance"],
             }
         )
         EVENT_STORE.appendleft(event)
@@ -111,7 +122,7 @@ async def evaluate_email(request: EmailEvaluationRequest, api_key: str = Securit
             findings=body_findings,
             endpoint_event_id=ep_id,
         )
-        print(f"[\033[94mEmail DLP\033[0m] \033[91mQUARANTINED\033[0m email to {external_recipients}. Body findings: {body_findings}")
+        print(f"[\033[94mEmail DLP\033[0m] \033[91mQUARANTINED\033[0m email to {external_recipients}. Body findings: {len(body_findings)}")
         
         return EmailEvaluationResponse(
             action="QUARANTINE",
@@ -121,6 +132,14 @@ async def evaluate_email(request: EmailEvaluationRequest, api_key: str = Securit
         
     # Rule 1: STRIP_ATTACHMENTS (If body is clean, but attachments are sensitive)
     if stripped_indices:
+        dc_val = primary_finding.get("data_class", DataClass.RESTRICTED)
+        pipeline_out = process_detection_event(
+            principal=request.sender,
+            channel="Email",
+            data_class=dc_val.value if hasattr(dc_val, "value") else str(dc_val),
+            destination=",".join(external_recipients),
+            findings=all_findings,
+        )
         event = EndpointEvent(
             event_id=str(uuid.uuid4()),
             timestamp=datetime.now(timezone.utc).isoformat(),
@@ -141,10 +160,26 @@ async def evaluate_email(request: EmailEvaluationRequest, api_key: str = Securit
                 "recipients": external_recipients,
                 "subject": request.subject,
                 "findings": all_findings,
-                "stripped_indices": stripped_indices
+                "stripped_indices": stripped_indices,
+                "policy_decision": pipeline_out["decision"],
+                "compliance": pipeline_out["compliance"],
             }
         )
         EVENT_STORE.appendleft(event)
+        ep_id = safe_save_endpoint_event(event)
+        safe_save_email_eval(
+            sender=request.sender,
+            recipients=request.recipients,
+            external_recipients=external_recipients,
+            subject=request.subject,
+            action="STRIP_ATTACHMENTS",
+            reason="Sensitive attachments removed.",
+            rule_id=event.rule_id,
+            data_class=event.data_class.value if event.data_class else None,
+            stripped_attachments=stripped_indices,
+            findings=all_findings,
+            endpoint_event_id=ep_id,
+        )
         print(f"[\033[94mEmail DLP\033[0m] \033[93mSTRIPPED ATTACHMENTS\033[0m to {external_recipients}. Indices: {stripped_indices}")
         
         return EmailEvaluationResponse(

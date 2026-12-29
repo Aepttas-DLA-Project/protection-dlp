@@ -9,6 +9,7 @@ from app.models.event import EndpointEvent, EventType, Severity
 from app.engines.detector import engine
 from app.config import config
 from app.db.persistence import safe_save_endpoint_event, safe_save_mobile_eval
+from app.services.dlp_pipeline import process_detection_event
 
 router = APIRouter(prefix="/mobile", tags=["Mobile / Android DLP"])
 
@@ -78,6 +79,14 @@ async def evaluate_event(request: MobileEventRequest, api_key: str = Security(ve
                 }
             )
             EVENT_STORE.appendleft(event)
+            dc_val = findings[0].get("data_class", "RESTRICTED")
+            process_detection_event(
+                principal=request.device_id,
+                channel="Mobile",
+                data_class=dc_val.value if hasattr(dc_val, "value") else str(dc_val),
+                destination=request.app_destination or request.app_source,
+                findings=findings,
+            )
             ep_id = safe_save_endpoint_event(event)
             safe_save_mobile_eval(
                 device_id=request.device_id,
