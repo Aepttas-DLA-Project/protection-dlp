@@ -1,8 +1,12 @@
 import os
+from pathlib import Path
 from typing import List
 from dotenv import load_dotenv
 
-load_dotenv()
+_BACKEND_DIR = Path(__file__).resolve().parents[1]
+_ROOT_DIR = _BACKEND_DIR.parent
+load_dotenv(_BACKEND_DIR / ".env", override=False)
+load_dotenv(_ROOT_DIR / ".env", override=False)
 
 class AppConfig:
     def __init__(self):

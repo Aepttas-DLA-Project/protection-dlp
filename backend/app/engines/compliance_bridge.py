@@ -504,6 +504,60 @@ class PostgresComplianceRepository:
         return row or {}
 
 
+    def get_framework_summary(self) -> List[Dict[str, Any]]:
+        rows = query_all(
+            """
+            WITH latest_assessments AS (
+                SELECT DISTINCT ON (control_id)
+                    assessment_id,
+                    control_id,
+                    UPPER(COALESCE(result, 'NOT_ASSESSED')) AS result
+                FROM public.compliance_assessments
+                ORDER BY control_id, assessed_at DESC, assessment_id DESC
+            ),
+            evidence_counts AS (
+                SELECT assessment_id, COUNT(*)::int AS ev_cnt
+                FROM public.compliance_evidence
+                GROUP BY assessment_id
+            )
+            SELECT
+                f.framework_id,
+                f.name,
+                f.version,
+                COUNT(c.control_id)::int AS total_controls,
+                COUNT(c.control_id) FILTER (WHERE la.result = 'PASS')::int AS pass_count,
+                COUNT(c.control_id) FILTER (WHERE la.result = 'PARTIAL')::int AS partial_count,
+                COUNT(c.control_id) FILTER (WHERE la.result = 'FAIL')::int AS fail_count,
+                COUNT(c.control_id) FILTER (
+                    WHERE la.assessment_id IS NULL OR la.result NOT IN ('PASS', 'PARTIAL', 'FAIL')
+                )::int AS not_assessed_count,
+                COALESCE(SUM(ec.ev_cnt), 0)::int AS evidence_count
+            FROM public.compliance_frameworks f
+            LEFT JOIN public.compliance_controls c ON c.framework_id = f.framework_id
+            LEFT JOIN latest_assessments la ON la.control_id = c.control_id
+            LEFT JOIN evidence_counts ec ON ec.assessment_id = la.assessment_id
+            GROUP BY f.framework_id, f.name, f.version
+            ORDER BY f.framework_id ASC
+            """
+        )
+        return [
+            {
+                "framework_id": r["framework_id"],
+                "name": r["name"],
+                "version": r.get("version"),
+                "total_controls": r["total_controls"],
+                "assessments": {
+                    "PASS": r["pass_count"],
+                    "PARTIAL": r["partial_count"],
+                    "FAIL": r["fail_count"],
+                    "NOT_ASSESSED": r["not_assessed_count"],
+                },
+                "evidence_count": r["evidence_count"],
+            }
+            for r in rows
+        ]
+
+
 class ComplianceEvidenceBridge:
     """Connects DLP detection hits & policy_engine decisions to compliance assessments/evidence/history."""
 
@@ -583,7 +637,12 @@ class ComplianceEvidenceBridge:
         }
 
     def get_framework_summary(self) -> List[Dict[str, Any]]:
-        assessments_by_ctrl = {a["control_id"]: a for a in self.repo.list_assessments()}
+        if hasattr(self.repo, "get_framework_summary"):
+            return self.repo.get_framework_summary()
+
+        assessments_by_ctrl: Dict[int, Dict[str, Any]] = {}
+        for a in self.repo.list_assessments():
+            assessments_by_ctrl.setdefault(a["control_id"], a)
         evidence_by_assess: Dict[int, int] = {}
         for ev in self.repo.list_evidence(limit=10000):
             aid = ev["assessment_id"]

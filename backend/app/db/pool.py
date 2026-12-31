@@ -1,11 +1,15 @@
 from contextlib import contextmanager
 import logging
 import os
+from pathlib import Path
 from typing import Any, Iterator
 
 from dotenv import load_dotenv
 
-load_dotenv()
+_BACKEND_DIR = Path(__file__).resolve().parents[2]
+_ROOT_DIR = _BACKEND_DIR.parent
+load_dotenv(_BACKEND_DIR / ".env", override=False)
+load_dotenv(_ROOT_DIR / ".env", override=False)
 
 logger = logging.getLogger("neon_db")
 
